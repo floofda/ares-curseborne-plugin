@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
 
     def self.create_modification(enactor, sheet, modifier, msg = nil)
       category, stat, value = modifier.split(':')

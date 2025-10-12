@@ -30,7 +30,7 @@ module AresMUSH
     attribute :bonus_health
 
     reference :character, "AresMUSH::Character"
-    collection :cod_attributes, "AresMUSH::Attribute"
+    collection :curseborne_attributes, "AresMUSH::Attribute"
     collection :skills, "AresMUSH::Skill"
     collection :abilities, "AresMUSH::Ability"
     collection :merits, "AresMUSH::Merit"
@@ -44,7 +44,7 @@ module AresMUSH
     before_delete :delete_dependents
 
     def delete_dependents
-      [ self.cod_attributes, self.skills, self.abilities, self.merits, self.conditions, self.tilts, self.modifications ].each do |list|
+      [ self.curseborne_attributes, self.skills, self.abilities, self.merits, self.conditions, self.tilts, self.modifications ].each do |list|
         list.each do |d|
           d.delete
         end
@@ -90,7 +90,7 @@ module AresMUSH
           id: character.id,
           name: character.name
         },
-        attributes: self.cod_attributes.map(&:to_h),
+        attributes: self.curseborne_attributes.map(&:to_h),
         skills: self.skills.map(&:to_h),
         abilities: self.abilities.map(&:to_h),
         merits: self.merits.map(&:to_h),

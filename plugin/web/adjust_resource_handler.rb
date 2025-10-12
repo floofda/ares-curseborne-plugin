@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class AdjustResourceHandler
       def handle(request)
         scene = Scene[request.args['id']]
@@ -14,14 +14,14 @@ module AresMUSH
         return { c_error: t('webportal.not_found') } if !scene
         return { c_error: t('scenes.access_not_allowed') } if !Scenes.can_read_scene? enactor, scene
         return { c_error: t('scenes.scene_already_completed') } if scene.completed
-        if !CoD.is_st?(enactor) && (CoD.is_npc?(target) && target.creator_id != enactor.id)
-          return { c_error: t('cod.no_permission_to_change_x', name: target.name) }
+        if !Curseborne.is_st?(enactor) && (Curseborne.is_npc?(target) && target.creator_id != enactor.id)
+          return { c_error: t('curseborne.no_permission_to_change_x', name: target.name) }
         end
 
-        if CoD.is_npc? target
+        if Curseborne.is_npc? target
           config = { resource: target.sheet[:resource_name], morality: target.sheet[:morality_name] }.with_indifferent_access
         else
-          config = CoD.get_template_config(target.sheet.template)
+          config = Curseborne.get_template_config(target.sheet.template)
         end
 
         map = [
@@ -31,18 +31,18 @@ module AresMUSH
         ]
 
         type = map.select { |t| t[:name]&.start_with? (data['type'] || 'x') }.first
-        return { c_error: t('cod.invalid_switch', switch: data['type']) } if !type
+        return { c_error: t('curseborne.invalid_switch', switch: data['type']) } if !type
 
-        stat = CoD.get_stat(target.sheet, type[:name])
-        curr = CoD.get_rating(target.sheet, "curr_#{type[:field]}")
+        stat = Curseborne.get_stat(target.sheet, type[:name])
+        curr = Curseborne.get_rating(target.sheet, "curr_#{type[:field]}")
         if !(curr + amount).between?(0, stat[:value])
-          return { c_error: t('cod.invalid_points') }
+          return { c_error: t('curseborne.invalid_points') }
         end
 
-        CoD.set_stat(target.sheet, 'field', "curr_#{type[:field]}", amount)
+        Curseborne.set_stat(target.sheet, 'field', "curr_#{type[:field]}", amount)
         action = amount <= 0 ? (type[:field] == 'morality' ? 'loses' : 'spent') : 'regains'
         msg = "#{target.name} #{action} #{amount.abs} #{type[:name]}"
-        CoD.system_emit msg, nil, scene.room, :info
+        Curseborne.system_emit msg, nil, scene.room, :info
         {}
       end
     end

@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
 
   end
 end

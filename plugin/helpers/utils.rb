@@ -1,10 +1,10 @@
 require 'securerandom'
 
 module AresMUSH
-  module CoD
+  module Curseborne
 
     def self.attributes
-      Global.read_config('cod', 'attributes')
+      Global.read_config('curseborne', 'attributes')
     end
 
     def self.attributes_by_type(type)
@@ -16,7 +16,7 @@ module AresMUSH
     end
 
     def self.skills
-      Global.read_config('cod', 'skills')
+      Global.read_config('curseborne', 'skills')
     end
 
     def self.skills_by_category(category)
@@ -24,12 +24,12 @@ module AresMUSH
     end
 
     def self.merits(template = nil)
-      merits = Global.read_config('cod', 'merits')
+      merits = Global.read_config('curseborne', 'merits')
       is_m_plus = false
       if template
-        is_m_plus = !!Global.read_config('cod', 'chargen', 'm_plus')&.include?(template)
+        is_m_plus = !!Global.read_config('curseborne', 'chargen', 'm_plus')&.include?(template)
         sphere = get_template_config(template.downcase)&.dig('sphere') || ''
-        merits += (Global.read_config('cod', "#{sphere.downcase}_merits") || [])
+        merits += (Global.read_config('curseborne', "#{sphere.downcase}_merits") || [])
       end
       merits.select { |m|
         (m['include'].size == 0 || m['include'].include?(template&.downcase) || (m['include'].include?('mortal') && is_m_plus)) &&
@@ -42,8 +42,8 @@ module AresMUSH
       a_config = get_template_config(template)
       return [] if !a_config['abilities']
       out = type_config_key.nil? ?
-        a_config['abilities'].map { |a| Global.read_config('cod', a['config']) }.flatten :
-        Global.read_config('cod', type_config_key)
+        a_config['abilities'].map { |a| Global.read_config('curseborne', a['config']) }.flatten :
+        Global.read_config('curseborne', type_config_key)
 
       (out || []).sort { |a, b| a['name'] <=> b['name'] }
     end
@@ -65,7 +65,7 @@ module AresMUSH
     end
 
     def self.get_template_config(template)
-      Global.read_config('cod', to_key(template)).with_indifferent_access
+      Global.read_config('curseborne', to_key(template)).with_indifferent_access
     end
 
     def self.get_template_stats(config)
@@ -92,31 +92,31 @@ module AresMUSH
     end
 
     def self.attributes_blurb
-      Global.read_config('cod', 'chargen', 'attributes_blurb')
+      Global.read_config('curseborne', 'chargen', 'attributes_blurb')
     end
 
     def self.skills_blurb
-      Global.read_config('cod', 'chargen', 'skills_blurb')
+      Global.read_config('curseborne', 'chargen', 'skills_blurb')
     end
 
     def self.merits_blurb
-      Global.read_config('cod', 'chargen', 'merits_blurb')
+      Global.read_config('curseborne', 'chargen', 'merits_blurb')
     end
 
     def self.sheet_columns
-      Global.read_config('cod', 'sheet_columns')
+      Global.read_config('curseborne', 'sheet_columns')
     end
 
     def self.attr_names
-      CoD.attributes.map { |a| a['name'] }
+      Curseborne.attributes.map { |a| a['name'] }
     end
 
     def self.skill_names
-        CoD.skills.map { |s| s['name'] }
+        Curseborne.skills.map { |s| s['name'] }
     end
 
     def self.merit_names template
-        CoD.merits(template).map { |m| m['name'] }
+        Curseborne.merits(template).map { |m| m['name'] }
     end
 
     def self.get_from_list list, q
@@ -124,7 +124,7 @@ module AresMUSH
     end
 
     def self.can_view_sheets? actor
-      Global.read_config('cod', 'show_sheet') || (actor && actor.has_permission?('view_sheets'))
+      Global.read_config('curseborne', 'show_sheet') || (actor && actor.has_permission?('view_sheets'))
     end
 
     def self.is_st? actor

@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class ResourceCmd
       include CommandHandler
 
@@ -7,7 +7,7 @@ module AresMUSH
 
       def parse_args
         args = cmd.parse_args(/(?<arg1>[^\/]+)?\/?(?<arg2>[^\=]+)?\=?(?<arg3>.+)?/)
-        if CoD.is_numeric? args.arg1
+        if Curseborne.is_numeric? args.arg1
           self.target = enactor_name
           self.amount = integer_arg(args.arg1)
         else
@@ -18,8 +18,8 @@ module AresMUSH
       end
 
       def handle
-        if self.target != enactor_name && !CoD.is_st?(enactor)
-          return CoD.system_emit t('cod.permission_denied'), client
+        if self.target != enactor_name && !Curseborne.is_st?(enactor)
+          return Curseborne.system_emit t('curseborne.permission_denied'), client
         end
 
         amount = self.amount || 1
@@ -33,12 +33,12 @@ module AresMUSH
         end
 
         if !target
-          return CoD.system_emit t('cod.invalid_character', char: self.target), client
+          return Curseborne.system_emit t('curseborne.invalid_character', char: self.target), client
         elsif !target.is_approved?
-          return CoD.system_emit t('cod.character_must_be_approved', name: target.name), client
+          return Curseborne.system_emit t('curseborne.character_must_be_approved', name: target.name), client
         end
 
-        config = CoD.get_template_config(target.sheet.template)
+        config = Curseborne.get_template_config(target.sheet.template)
         map = [
           { field: 'wp', switch: 'wp', name: 'Willpower' },
           { field: 'resource', switch: config['resource'], name: config['resource'] },
@@ -46,19 +46,19 @@ module AresMUSH
         ]
 
         type = map.select { |t| t[:switch]&.downcase&.start_with? (cmd.switch || 'x') }.first
-        return CoD.system_emit(t('cod.invalid_switch', switch: cmd.switch), client) if !type
+        return Curseborne.system_emit(t('curseborne.invalid_switch', switch: cmd.switch), client) if !type
 
-        stat = CoD.get_stat(target.sheet, type[:name])
-        curr = CoD.get_rating(target.sheet, "curr_#{type[:field]}")
+        stat = Curseborne.get_stat(target.sheet, type[:name])
+        curr = Curseborne.get_rating(target.sheet, "curr_#{type[:field]}")
 
         if !(curr + amount).between?(0, stat[:value])
-          return CoD.system_emit(t('cod.invalid_points'), client)
+          return Curseborne.system_emit(t('curseborne.invalid_points'), client)
         end
 
-        CoD.set_stat(target.sheet, 'field', "curr_#{type[:field]}", amount)
+        Curseborne.set_stat(target.sheet, 'field', "curr_#{type[:field]}", amount)
 
         msg = "#{enactor_name} #{action} #{amount.abs} #{type[:name]}#{target.name != enactor_name ? " for #{target.name}" : ''}."
-        CoD.system_emit msg, client, enactor_room, :info
+        Curseborne.system_emit msg, client, enactor_room, :info
       end
     end
   end

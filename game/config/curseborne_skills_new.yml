@@ -1,0 +1,51 @@
+---
+cod:
+  skills:
+    - name: Artistry
+      book: --
+      page: --
+    - name: Athletics
+      book: --
+      page: --
+    - name: Close Combat
+      book: --
+      page: --
+    - name: Culture
+      book: --
+      page: --
+    - name: Empathy
+      book: --
+      page: --
+    - name: Enigmas
+      book: --
+      page: --  
+    - name: Esoterica
+      book: --
+      page: --
+    - name: Larceny
+      book: --
+      page: --
+    - name: Leadership
+      book: --
+      page: --
+    - name: Medicine
+      book: --
+      page: --
+    - name: Persuasion
+      book: --
+      page: --
+    - name: Pilot
+      book: --
+      page: --
+    - name: Ranged Combat
+      book: --
+      page: --
+    - name: Science
+      book: --
+      page: --
+    - name: Survival
+      book: --
+      page: --
+    - name: Technology
+      book: --
+      page: --

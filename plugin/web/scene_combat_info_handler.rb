@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class SceneCombatInfoHandler
       def handle(request)
         scene = Scene[request.args['scene_id']]
@@ -13,7 +13,7 @@ module AresMUSH
         return { error: t('scenes.scene_already_completed') } if scene.completed
 
         combat = Combat.find(scene_id: scene.id).first
-        return CoD.build_web_combat_data(combat) if combat
+        return Curseborne.build_web_combat_data(combat) if combat
         {}
       end
     end

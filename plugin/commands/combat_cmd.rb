@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class CombatCmd
       include CommandHandler
 
@@ -10,15 +10,15 @@ module AresMUSH
       end
 
       def handle
-        if self.target != enactor_name && !CoD.can_view_sheets?(enactor) && !CoD.is_st?(enactor)
-          return CoD.system_emit t('cod.permission_denied'), client
+        if self.target != enactor_name && !Curseborne.can_view_sheets?(enactor) && !Curseborne.is_st?(enactor)
+          return Curseborne.system_emit t('curseborne.permission_denied'), client
         end
 
         combat = Combat.find(scene_id: enactor_room.scene.id).first if enactor_room.scene
 
         ClassTargetFinder.with_a_character(self.target, client, enactor) do |model|
-          if !model.is_approved? && !CoD.is_st?(enactor)
-            return CoD.system_emit t('cod.character_must_be_approved', name: model.name), client
+          if !model.is_approved? && !Curseborne.is_st?(enactor)
+            return Curseborne.system_emit t('curseborne.character_must_be_approved', name: model.name), client
           end
           template = CombatTemplate.new(combat, model, client, cmd.switch)
           client.emit template.render

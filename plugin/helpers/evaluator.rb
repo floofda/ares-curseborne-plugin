@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     # adapted from https://codereview.stackexchange.com/questions/119530/codewars-mathematical-expresion-evaluator
     # parse the initial expression, break it up into an array
     # detects negation and cheges the symbol from '-' to '!'

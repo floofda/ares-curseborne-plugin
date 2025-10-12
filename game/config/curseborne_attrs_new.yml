@@ -1,0 +1,21 @@
+---
+cod:
+  attributes:
+    - name: Intellect
+      category: mental
+    - name: Cunning
+      category: mental
+    - name: Resolve
+      category: mental
+    - name: Might
+      category: physical
+    - name: Dexterity
+      category: physical
+    - name: Stamina
+      category: physical
+    - name: Presence
+      category: social
+    - name: Manipulation
+      category: social
+    - name: Composure
+      category: social

@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class SheetTemplate < ErbTemplateRenderer
 
       attr_accessor :char, :client, :section
@@ -28,8 +28,8 @@ module AresMUSH
         end
 
         fields = []
-        fields << { name: sheet.template_config['power'], value: CoD.get_rating(sheet, 'power') } if sheet.template_config['power']
-        fields << { name: 'Willpower', value: "#{sheet.curr_wp}/#{CoD.get_rating(sheet, 'willpower')}" }
+        fields << { name: sheet.template_config['power'], value: Curseborne.get_rating(sheet, 'power') } if sheet.template_config['power']
+        fields << { name: 'Willpower', value: "#{sheet.curr_wp}/#{Curseborne.get_rating(sheet, 'willpower')}" }
 
         set = sheet.template_config.dig('anchors')&.map { |a| a.transform_keys(&:to_sym) }
         set = [] if !set
@@ -59,8 +59,8 @@ module AresMUSH
 
       def attrs
         list = []
-        return list if @char.sheet.cod_attributes.size == 0
-        attrs = @char.sheet.cod_attributes.each_slice(3).to_a
+        return list if @char.sheet.curseborne_attributes.size == 0
+        attrs = @char.sheet.curseborne_attributes.each_slice(3).to_a
         order = attrs.shift&.zip(attrs.shift, attrs.shift)&.flatten&.compact
         order&.each_with_index { |a, i| list << format_three_col(a, i) }
         list
@@ -122,11 +122,11 @@ module AresMUSH
       end
 
       def section_line(left, right = nil)
-        @client.screen_reader ? left : CoD.header_line(left, right)
+        @client.screen_reader ? left : Curseborne.header_line(left, right)
       end
 
       def footer_line(left = nil)
-        @client.screen_reader ? left : CoD.footer_line(left)
+        @client.screen_reader ? left : Curseborne.footer_line(left)
       end
 
     end

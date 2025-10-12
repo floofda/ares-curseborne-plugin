@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class StatInfoCmd
       include CommandHandler
 
@@ -15,11 +15,11 @@ module AresMUSH
       end
 
       def handle
-        # if self.stat != enactor_name && !CoD.is_st?(enactor)
-        #   return CoD.system_emit t('cod.permission_denied'), client
+        # if self.stat != enactor_name && !Curseborne.is_st?(enactor)
+        #   return Curseborne.system_emit t('curseborne.permission_denied'), client
         # end
         # stat = Character.named(self.stat)
-        # return CoD.system_emit(t('cod.invalid_character', char: self.stat)) if !stat
+        # return Curseborne.system_emit(t('curseborne.invalid_character', char: self.stat)) if !stat
 
       end
     end

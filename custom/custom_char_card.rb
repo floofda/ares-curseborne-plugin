@@ -10,7 +10,7 @@ module AresMUSH
       end
 
       {
-        is_st: CoD.is_st?(char),
+        is_st: Curseborne.is_st?(char),
         sheet: sheet
       }
     end

@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class CombatStartHandler
       def handle(request)
         scene = Scene[request.args['scene_id']]
@@ -13,11 +13,11 @@ module AresMUSH
         return { error: t('scenes.scene_already_completed') } if scene.completed
 
         combat = Combat.find(scene_id: scene.id).first
-        return { error: t('cod.combat_tracker_already_exists_for_scene') } if combat
+        return { error: t('curseborne.combat_tracker_already_exists_for_scene') } if combat
 
         combat = Combat.create(scene_id: scene.id, owner_id: enactor.id)
-        CoD.system_emit t('cod.combat_tracker_started'), nil, scene.room, :info
-        CoD.build_web_combat_data combat
+        Curseborne.system_emit t('curseborne.combat_tracker_started'), nil, scene.room, :info
+        Curseborne.build_web_combat_data combat
       end
     end
   end

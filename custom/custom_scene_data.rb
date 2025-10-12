@@ -10,10 +10,10 @@ module AresMUSH
       end
 
       {
-        is_st: CoD.is_st?(char),
+        is_st: Curseborne.is_st?(char),
         char: sheet,
-        config: Global.read_config('cod', 'client'),
-        settings: char.cod_settings
+        config: Global.read_config('curseborne', 'client'),
+        settings: char.curseborne_settings
       }
     end
 

@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
 
     def self.app_review_changeling(cg_sheet)
       config = get_template_config('changeling').with_indifferent_access
@@ -27,7 +27,7 @@ module AresMUSH
         .map{ |f| f['name'] }
         .include?(get_cg_field(cg_sheet, attribute)&.dig('name'))
       if favored && !favored_match
-        errors << t('cod.favored_attribute_must_be', category: favored['attribute'])
+        errors << t('curseborne.favored_attribute_must_be', category: favored['attribute'])
       end
       errors.flatten!
     end
@@ -43,12 +43,12 @@ module AresMUSH
       royal_count = config['contracts']['royal']
 
       if common.size != common_count || royal.size != royal.count
-        errors << t('cod.changeling_contract_count_royal', common: common_count, royal: royal_count)
+        errors << t('curseborne.changeling_contract_count_royal', common: common_count, royal: royal_count)
       end
 
       royal.each { |r|
         if !regalia&.include?(r['category'])
-          errors << t('cod.contract_not_in_favored', contract: r['name'])
+          errors << t('curseborne.contract_not_in_favored', contract: r['name'])
         end
       }
     end
@@ -59,19 +59,19 @@ module AresMUSH
       common_count = config['contracts']['common']
 
       if common.size != common_count
-        errors << t('cod.changeling_contract_count', common: common_count)
+        errors << t('curseborne.changeling_contract_count', common: common_count)
       end
 
       common.each { |c|
         if !favored&.dig('name').casecmp?(c['category'])
-          errors << t('cod.contract_not_in_favored', contract: c['name'])
+          errors << t('curseborne.contract_not_in_favored', contract: c['name'])
         end
       }
     end
 
     def self.changeling_can_purchase_stat sheet, c_stat, type_name, stat_name
-      return t('cod.cannot_purchase_c_stat_please_submit_xp_request') if type_name == 'contract blessing'
-      return t('cod.already_added', name: c_stat[:name]) if get_c_stat(sheet, c_stat[:name])
+      return t('curseborne.cannot_purchase_c_stat_please_submit_xp_request') if type_name == 'contract blessing'
+      return t('curseborne.already_added', name: c_stat[:name]) if get_c_stat(sheet, c_stat[:name])
       return nil, true if c_stat[:group] != 'Court'
 
       court = c_stat[:category]
@@ -83,9 +83,9 @@ module AresMUSH
       if contract_count > 0
         common_check =(goodwill < 2 && mantle < 1) && c_stat[:type] == 'Common'
         royal_check = (goodwill < 5 && mantle < 3) && c_stat[:type] == 'Royal'
-        return t('cod.mantle_or_court_goodwill_not_high_enough', court: court) if common_check || royal_check
+        return t('curseborne.mantle_or_court_goodwill_not_high_enough', court: court) if common_check || royal_check
       else
-        return t('cod.court_goodwill_not_high_enough', court: court) if c_stat[:type] == 'Royal' && goodwill < 4
+        return t('curseborne.court_goodwill_not_high_enough', court: court) if c_stat[:type] == 'Royal' && goodwill < 4
       end
 
       return nil, true

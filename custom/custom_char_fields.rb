@@ -13,9 +13,9 @@ module AresMUSH
       # @example
       #    return { goals: Website.format_markdown_for_html(char.goals) }
       def self.get_fields_for_viewing(char, viewer)
-        return CoD.can_view_sheets?(viewer) ? {
+        return Curseborne.can_view_sheets?(viewer) ? {
           sheet: char.sheet.to_h,
-          config: Global.read_config('cod', 'client'),
+          config: Global.read_config('curseborne', 'client'),
         } : {}
       end
 
@@ -29,9 +29,9 @@ module AresMUSH
       # @example
       #    return { goals: Website.format_input_for_html(char.goals) }
       def self.get_fields_for_editing(char, viewer)
-        return CoD.can_view_sheets?(viewer) ? {
+        return Curseborne.can_view_sheets?(viewer) ? {
           sheet: char.sheet.to_h,
-          config: Global.read_config('cod', 'client')
+          config: Global.read_config('curseborne', 'client')
         } : {}
       end
 
@@ -45,8 +45,8 @@ module AresMUSH
       #    return { goals: Website.format_input_for_html(char.goals) }
       def self.get_fields_for_chargen(char)
         {
-          cg_info: Global.read_config("cod", "chargen"),
-          cg_lists: CoD.build_web_chargen_info(char),
+          cg_info: Global.read_config("curseborne", "chargen"),
+          cg_lists: Curseborne.build_web_chargen_info(char),
           sheet: char.sheet.to_h,
           cg_sheet: char.sheet.cg_sheet
         }
@@ -68,7 +68,7 @@ module AresMUSH
       #        char.update(goals: Website.format_input_for_mush(chargen_data[:custom][:goals]))
       #        return []
       def self.save_fields_from_chargen(char, chargen_data)
-        CoD.save_chargen(char, chargen_data)
+        Curseborne.save_chargen(char, chargen_data)
         return []
       end
       

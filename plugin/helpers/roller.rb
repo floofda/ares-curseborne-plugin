@@ -1,19 +1,19 @@
 module AresMUSH
-  module CoD
+  module Curseborne
 
     def self.roll_notify scene, roller, dice
       return if !scene
       roll = { scene_id: scene.id, dice: dice[:dice] }
-      if CoD.is_npc? roller
-        settings = Global.read_config('cod', 'char_settings').with_indifferent_access[:dice]
+      if Curseborne.is_npc? roller
+        settings = Global.read_config('curseborne', 'char_settings').with_indifferent_access[:dice]
       else
-        settings = roller.cod_settings[:dice]
+        settings = roller.curseborne_settings[:dice]
       end
 
       roll[:settings] = settings
 
       Global.client_monitor.notify_web_clients(:dice_roll, roll.to_json, true) do |c|
-        next if !c || (!c.cod_settings&.dig(:dice, :use_others) && roller.id != c.id)
+        next if !c || (!c.curseborne_settings&.dig(:dice, :use_others) && roller.id != c.id)
         scene.participant_names.include?(c.name) || Scenes.is_watching?(scene, c)
       end
     end
@@ -65,9 +65,9 @@ module AresMUSH
           if stat.class.name == 'AresMUSH::Skill'
             primary, secondary = parse_stat(stat.name)
             if stat.rating == 0
-              stat.name = "#{stat.name}.#{t('cod.unskilled')}"
-            elsif !secondary.nil? && get_stat(sheet, "#{t('cod.area_of_expertise')}.#{secondary}", 'Merit')
-              stat.name += " #{t('cod.expert')}"
+              stat.name = "#{stat.name}.#{t('curseborne.unskilled')}"
+            elsif !secondary.nil? && get_stat(sheet, "#{t('curseborne.area_of_expertise')}.#{secondary}", 'Merit')
+              stat.name += " #{t('curseborne.expert')}"
             end
           end
           values << {
@@ -85,7 +85,7 @@ module AresMUSH
 
     def self.parse_roll_errors(values)
       invalid = values.map { |val| val[:invalid] if val.key?(:invalid) }.compact
-      t('cod.invalid_roll_terms', values: invalid.join(', ')) if !invalid.empty?
+      t('curseborne.invalid_roll_terms', values: invalid.join(', ')) if !invalid.empty?
     end
 
     def self.get_dice_pool(sheet, values)
@@ -96,7 +96,7 @@ module AresMUSH
           pool += value
         elsif type == :stat
           if term[:category] == 'Skill'
-            value = value.gsub(" #{t('cod.expert')}", '')
+            value = value.gsub(" #{t('curseborne.expert')}", '')
             skill = get_stat(sheet, value)
             count = skill.rating
             primary, secondary = parse_stat(value)
@@ -104,7 +104,7 @@ module AresMUSH
               count += skill.category == 'mental' ? -3 : -1
             elsif !secondary.nil?
               count += 1
-              count += 1 if get_stat(sheet, "#{t('cod.area_of_expertise')}.#{secondary}", 'Merit')
+              count += 1 if get_stat(sheet, "#{t('curseborne.area_of_expertise')}.#{secondary}", 'Merit')
             end
           else
             count = get_rating(sheet, value)

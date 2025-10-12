@@ -1,10 +1,10 @@
 module AresMUSH
-  module CoD
+  module Curseborne
 
     def self.header_line(left, right = nil, r_color = nil)
       right = nil if right&.empty?
       r_color = r_color || ''
-      color = Global.read_config('cod', 'formatting', 'line_color') || '%xc'
+      color = Global.read_config('curseborne', 'formatting', 'line_color') || '%xc'
 
       left_out = "#{color}---%xn%xh[%xn %xh#{left}%xn %xh]%xn#{color}"
       right_out = right ? "%xn%xh[%xn #{r_color}#{right} %xn%xh]%xn#{color}--" : ''
@@ -13,7 +13,7 @@ module AresMUSH
     end
 
     def self.footer_line(text = nil)
-      color = Global.read_config('cod', 'formatting', 'line_color') || '%xc'
+      color = Global.read_config('curseborne', 'formatting', 'line_color') || '%xc'
 
       (text.nil? || text&.empty?) ?
         "#{color}#{'-' * 78}%xn" :
@@ -32,7 +32,7 @@ module AresMUSH
 
     def self.system_emit(message, client, room = nil, type = :error)
       level = { info: '%xc', warning: '%xy', error: '%xr' }[type]
-      prefix = Global.read_config('cod', 'formatting', 'system_prefix') || "%xh[%xn#{level} System %xn%xh]%xn"
+      prefix = Global.read_config('curseborne', 'formatting', 'system_prefix') || "%xh[%xn#{level} System %xn%xh]%xn"
 
       if room
         emit_message "#{prefix} #{message}", client, room, true
@@ -52,7 +52,7 @@ module AresMUSH
         combat = Combat.find(scene_id: room.scene&.id).first
         combat_notify(combat) if combat
       end
-      Global.logger.info "CoD #{info}: #{message.gsub(/(%x[\w\d])/, '')}" if info
+      Global.logger.info "Curseborne #{info}: #{message.gsub(/(%x[\w\d])/, '')}" if info
     end
 
     def self.build_harm_msg(opts = {})
@@ -61,11 +61,11 @@ module AresMUSH
       info = nil
       case opts[:track].first
       when 3
-        info = t('cod.character_has_died', name: opts[:target].name)
+        info = t('curseborne.character_has_died', name: opts[:target].name)
       when 2
-        info = t('cod.character_is_dying', name: opts[:target].name)
+        info = t('curseborne.character_is_dying', name: opts[:target].name)
       when 1
-        info = t('cod.character_is_concussed', name: opts[:target].name)
+        info = t('curseborne.character_is_concussed', name: opts[:target].name)
       end
 
       header = header_line(opts[:enactor].name, opts[:type].capitalize, colors[types.index opts[:type]])
@@ -83,9 +83,9 @@ module AresMUSH
       target = Character.named(opts[:char]) || Npc.named(opts[:char])
 
       if !target
-        return nil, t('cod.invalid_character', char: opts[:char])
+        return nil, t('curseborne.invalid_character', char: opts[:char])
       elsif !target.is_approved?
-        return nil, t('cod.character_must_be_approved', name: target.name)
+        return nil, t('curseborne.character_must_be_approved', name: target.name)
       end
 
       types = ['aggravated', 'lethal', 'bashing']
@@ -94,7 +94,7 @@ module AresMUSH
       track = derive_track(target.sheet).reverse!
 
       index = track.slice(0, 3).index { |i| i != 0 }
-      penalty = index.nil? ? nil : t('cod.wound_penalty', penalty: 3 - index)
+      penalty = index.nil? ? nil : t('curseborne.wound_penalty', penalty: 3 - index)
       footer = footer_line(penalty)
 
       msg_opts = { enactor: opts[:enactor], type: type, target: target, amount: opts[:value], track: track }
@@ -116,9 +116,9 @@ module AresMUSH
       }
 
       get_degree = lambda { |s, dice|
-        return t('cod.dramatic_failure', dice: 0) if dice.size == 1 && dice[0] == 1
-        return t('cod.failure', dice: 0) if s == 0
-        s >= 5 ? t('cod.exceptional_success', dice: s) : t('cod.success', dice: s)
+        return t('curseborne.dramatic_failure', dice: 0) if dice.size == 1 && dice[0] == 1
+        return t('curseborne.failure', dice: 0) if s == 0
+        s >= 5 ? t('curseborne.exceptional_success', dice: s) : t('curseborne.success', dice: s)
       }
 
       format_pool_msg = lambda { |name, values, degree, dice|
@@ -130,11 +130,11 @@ module AresMUSH
 
       target = Character.named(opts[:target]) || Npc.named(opts[:target])
       if !target && opts[:target]
-        return nil, t('cod.invalid_character', char: opts[:target])
+        return nil, t('curseborne.invalid_character', char: opts[:target])
       elsif target && !target.is_approved?
-        return nil, t('cod.character_must_be_approved', name: target.name)
+        return nil, t('curseborne.character_must_be_approved', name: target.name)
       elsif target
-        return nil, t('cod.missing_opposed_roll') if !opts[:target_roll_str]
+        return nil, t('curseborne.missing_opposed_roll') if !opts[:target_roll_str]
         res, error = get_pool.call(target.sheet, opts[:target_roll_str])
         return nil, error if error
         target_dice -= res[:pool] if mark == '@'
