@@ -1,6 +1,6 @@
 ---
 en:
-  cod:
+  curseborne:
     amount_cant_be_negative: Amount cannot be negative
     attr_above_max: Attribute %{name} is above max of %{max}
     attr_below_min: Attribute %{name} is below min of %{min}

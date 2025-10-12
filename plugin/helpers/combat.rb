@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
 
     def self.build_web_combat_data combat
       combat = Combat[combat.id]

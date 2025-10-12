@@ -1,6 +1,6 @@
 module AresMUSH
-  module CoD
-    class CodCensusHandler
+  module Curseborne
+    class CurseborneCensusHandler
       def handle(request)
         chars = Chargen.approved_chars.sort_by { |c| c.name }
         census = []
@@ -22,7 +22,7 @@ module AresMUSH
         census.sort! { |a, b| a['char'][:name] <=> b['char'][:name] }
         tally = census.map { |c| c['template'] }.tally
         {
-          titles: Hash[tally.keys.map { |t| [t, CoD.get_template_config(t)['classifications'] || [nil, nil, nil]] }],
+          titles: Hash[tally.keys.map { |t| [t, Curseborne.get_template_config(t)['classifications'] || [nil, nil, nil]] }],
           totals: tally,
           chars: census
         }

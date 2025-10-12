@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class CombatEndHandler
       def handle(request)
         scene = Scene[request.args['scene_id']]
@@ -13,11 +13,11 @@ module AresMUSH
         return { error: t('scenes.scene_already_completed') } if scene.completed
 
         combat = Combat.find(scene_id: scene.id).first
-        return { error: t('cod.combat_tracker_requires_an_active_scene') } if !combat
+        return { error: t('curseborne.combat_tracker_requires_an_active_scene') } if !combat
 
-        CoD.combat_notify combat, :delete
+        Curseborne.combat_notify combat, :delete
         combat.delete
-        CoD.system_emit t('cod.combat_tracker_ended'), nil, scene.room, :info
+        Curseborne.system_emit t('curseborne.combat_tracker_ended'), nil, scene.room, :info
         {}
       end
     end

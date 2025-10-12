@@ -19,14 +19,14 @@
 <li class="dropdown-item"><a href="/scene-live/{{this.scene.id}}">Return to Full Scene</a></li>
 {{/unless}}
 
-<CodRoll @data={{this.custom}} @combat={{this.combat}} @scene={{this.scene}} @actionType="scene"
+<CurseborneRoll @data={{this.custom}} @combat={{this.combat}} @scene={{this.scene}} @actionType="scene"
   @selectAddRoll={{this.selectAddRoll}} @show3dDice={{this.show3dDice}} />
-<CodAdjustHealth @data={{this.custom}} @combat={{this.combat}} @scene={{this.scene}}
+<CurseborneAdjustHealth @data={{this.custom}} @combat={{this.combat}} @scene={{this.scene}}
   @selectAdjustHealth={{this.selectAdjustHealth}} />
-<CodAdjustResource @data={{this.custom}} @combat={{this.combat}} @scene={{this.scene}}
+<CurseborneAdjustResource @data={{this.custom}} @combat={{this.combat}} @scene={{this.scene}}
   @selectAdjustResource={{this.selectAdjustResource}} />
 
-<CodSceneCombat @combat={{this.combat}} @scene={{this.scene}} @data={{this.custom}}
+<CurseborneSceneCombat @combat={{this.combat}} @scene={{this.scene}} @data={{this.custom}}
   @selectAddRoll={{this.selectAddRoll}} @selectAdjustResource={{this.selectAdjustResource}}
   @selectAdjustHealth={{this.selectAdjustHealth}} />
 

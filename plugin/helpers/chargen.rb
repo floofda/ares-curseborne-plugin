@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
 
     def self.build_web_chargen_info(char)
       info = BuildWebChargenInfo.new
@@ -27,8 +27,8 @@ module AresMUSH
       template_errors = check_template(char)
       {
         ok: sheet_errors.empty? && template_errors.empty?,
-        sheet_errors: cg_error_msg(sheet_errors, 'cod.checking_sheet'),
-        template_errors: cg_error_msg(template_errors, 'cod.checking_template_info')
+        sheet_errors: cg_error_msg(sheet_errors, 'curseborne.checking_sheet'),
+        template_errors: cg_error_msg(template_errors, 'curseborne.checking_template_info')
       }
     end
 
@@ -62,22 +62,22 @@ module AresMUSH
 
     def self.check_fields(cg_sheet)
       errors = []
-      errors << t('cod.missing_field', field: 'Concept') if cg_sheet['concept'].empty?
+      errors << t('curseborne.missing_field', field: 'Concept') if cg_sheet['concept'].empty?
       if cg_sheet['anchors'].nil? || cg_sheet['anchors'][0].nil? || cg_sheet['anchors'][1].nil?
-        errors << t('cod.missing_field', field: 'Anchor')
+        errors << t('curseborne.missing_field', field: 'Anchor')
       end
       errors
     end
 
     def self.check_points(cg_sheet, type, label)
-      config = Global.read_config('cod', 'chargen')
+      config = Global.read_config('curseborne', 'chargen')
       errors = []
       cg_sheet[label].each { |a|
         if a['rating'] > config["max_#{type}"]
-          errors << t("cod.#{type}_above_max", name: a['name'], max: config["max_#{type}"])
+          errors << t("curseborne.#{type}_above_max", name: a['name'], max: config["max_#{type}"])
         end
         if a['rating'] < config["min_#{type}"]
-          errors << t("cod.#{type}_below_min", name: a['name'], min: config["min_#{type}"])
+          errors << t("curseborne.#{type}_below_min", name: a['name'], min: config["min_#{type}"])
         end
       }
       points = config["#{type}_category_points"].values
@@ -88,34 +88,34 @@ module AresMUSH
             a
           }
         })
-      diff.empty? ? errors : errors << t("cod.#{type}_distribution_invalid", points: points.join(', '))
+      diff.empty? ? errors : errors << t("curseborne.#{type}_distribution_invalid", points: points.join(', '))
     end
 
     def self.check_specialties(cg_sheet)
       errors = []
       cg_sheet['specialties'].each { |s|
-        return errors << t('cod.missing_specialties') if s['specialty'] == "" || s['skill'] == ""
+        return errors << t('curseborne.missing_specialties') if s['specialty'] == "" || s['skill'] == ""
       }
       errors
     end
 
     def self.check_merits(cg_sheet, template)
       errors = []
-      return errors << t('cod.missing_merits') if cg_sheet['merits'].nil?
+      return errors << t('curseborne.missing_merits') if cg_sheet['merits'].nil?
       spent = 0
-      merits = CoD.merits(template)
+      merits = Curseborne.merits(template)
       cg_sheet['merits'].each { |m|
         merit = merits.find { |c_merit| c_merit['name'] == m['name'] }
-        return errors << t('cod.invalid_merit', name: m['name']) if merit.nil?
+        return errors << t('curseborne.invalid_merit', name: m['name']) if merit.nil?
 
         costs = merit['cost'].is_a?(Array) ? merit['cost'] : [merit['cost']]
-        return errors << t('cod.invalid_merit_cost', nme: m['name']) if !costs.include?(m['rating'])
+        return errors << t('curseborne.invalid_merit_cost', nme: m['name']) if !costs.include?(m['rating'])
 
         spent += m['rating']
-        errors << t('cod.merit_needs_more_info', name: m['name']) if CoD.to_b(m['has_spec']) && m['spec'].empty?
+        errors << t('curseborne.merit_needs_more_info', name: m['name']) if Curseborne.to_b(m['has_spec']) && m['spec'].empty?
       }
       expected = get_template_config(template)['merits']
-      errors << t('cod.merit_points_incorrect', spent: spent, expected: expected) if spent != expected
+      errors << t('curseborne.merit_points_incorrect', spent: spent, expected: expected) if spent != expected
       errors
     end
 
@@ -125,10 +125,10 @@ module AresMUSH
       return errors if !config.has_key?('classifications')
       config['classifications']&.each { |k, v|
         entry = cg_sheet.dig('classifications', k)
-        errors << t('cod.missing_classification', type: v) if entry.nil?
+        errors << t('curseborne.missing_classification', type: v) if entry.nil?
 
         if entry && !config[v.downcase].map { |c| c['name'] }.include?(entry)
-          errors << t('cod.invalid_classification', type: v, name: entry)
+          errors << t('curseborne.invalid_classification', type: v, name: entry)
         end
       }
       errors
@@ -138,12 +138,12 @@ module AresMUSH
       config['fields']&.each { |f|
         field = get_cg_field(cg_sheet, f['name'])
         if field.nil?
-          errors << t('cod.missing_field', field: f['name'])
+          errors << t('curseborne.missing_field', field: f['name'])
           next
         end
 
         if !f['values'].map { |v| v['name'] }.include?(field['name'])
-          errors << t('cod.invalid_field', name: field['name'])
+          errors << t('curseborne.invalid_field', name: field['name'])
         end
       }
     end

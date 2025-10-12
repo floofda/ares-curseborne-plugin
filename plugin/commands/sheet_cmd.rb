@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class SheetCmd
       include CommandHandler
 
@@ -10,13 +10,13 @@ module AresMUSH
       end
 
       def handle
-        if self.target != enactor_name && !CoD.can_view_sheets?(enactor) && !CoD.is_st?(enactor)
-          return CoD.system_emit t('cod.permission_denied'), client
+        if self.target != enactor_name && !Curseborne.can_view_sheets?(enactor) && !Curseborne.is_st?(enactor)
+          return Curseborne.system_emit t('curseborne.permission_denied'), client
         end
 
         ClassTargetFinder.with_a_character(self.target, client, enactor) do |model|
           if !model.chargen_locked && !enactor.is_admin?
-            return CoD.system_emit t('cod.character_must_be_approved', name: model.name), client
+            return Curseborne.system_emit t('curseborne.character_must_be_approved', name: model.name), client
           end
 
           template = SheetTemplate.new(model, client, cmd.switch)

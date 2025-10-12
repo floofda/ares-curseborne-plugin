@@ -6,7 +6,7 @@ export default Component.extend({
   template_components: computed('sheet', function () {
     return (
       this.char.custom.sheet.template_config.abilities?.reduce((a, b) => {
-        a[b.key] = `cod-sheet-${b.key}`;
+        a[b.key] = `curseborne-sheet-${b.key}`;
         return a;
       }, {}) || {}
     );

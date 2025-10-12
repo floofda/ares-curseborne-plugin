@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class StatCheckCmd
       include CommandHandler
 
@@ -16,39 +16,39 @@ module AresMUSH
       end
 
       def handle
-        if self.target != enactor_name && !CoD.is_st?(enactor)
-          return CoD.system_emit t('cod.permission_denied'), client
+        if self.target != enactor_name && !Curseborne.is_st?(enactor)
+          return Curseborne.system_emit t('curseborne.permission_denied'), client
         end
         target = Character.named(self.target)
-        return CoD.system_emit(t('cod.invalid_character', char: self.target)) if !target
+        return Curseborne.system_emit(t('curseborne.invalid_character', char: self.target)) if !target
 
         if !self.stat
           target.sheet.merits.each { |m|
-            stat = CoD.get_stat_from_config CoD.merits(target.sheet.template), m.name
+            stat = Curseborne.get_stat_from_config Curseborne.merits(target.sheet.template), m.name
 
-            next CoD.system_emit(t('cod.invalid_stat', stat: self.stat), client) if !stat
-            next CoD.system_emit(t('cod.no_reqs_found_stat', stat: stat['name']), client, nil, :info) if !stat['reqs']
+            next Curseborne.system_emit(t('curseborne.invalid_stat', stat: self.stat), client) if !stat
+            next Curseborne.system_emit(t('curseborne.no_reqs_found_stat', stat: stat['name']), client, nil, :info) if !stat['reqs']
 
-            met = CoD.parse_expression(stat['reqs'], target.sheet)
+            met = Curseborne.parse_expression(stat['reqs'], target.sheet)
             if !met
-              CoD.system_emit t('cod.reqs_not_met_for_stat', stat: stat['name'], reqs: stat['reqs']), client
+              Curseborne.system_emit t('curseborne.reqs_not_met_for_stat', stat: stat['name'], reqs: stat['reqs']), client
             else
-              CoD.system_emit t('cod.reqs_met_for_stat', stat: stat['name']), client, nil, :info
+              Curseborne.system_emit t('curseborne.reqs_met_for_stat', stat: stat['name']), client, nil, :info
             end
           }
           return
         end
 
-        stat = CoD.get_stat_from_config CoD.merits(target.sheet.template), self.stat
-        return CoD.system_emit(t('cod.invalid_stat', stat: self.stat), client) if !stat
-        return CoD.system_emit(t('cod.no_reqs_found_stat', stat: stat['name']), client, nil, :info) if !stat['reqs']
+        stat = Curseborne.get_stat_from_config Curseborne.merits(target.sheet.template), self.stat
+        return Curseborne.system_emit(t('curseborne.invalid_stat', stat: self.stat), client) if !stat
+        return Curseborne.system_emit(t('curseborne.no_reqs_found_stat', stat: stat['name']), client, nil, :info) if !stat['reqs']
 
-        met = CoD.parse_expression(stat['reqs'], target.sheet)
+        met = Curseborne.parse_expression(stat['reqs'], target.sheet)
 
         if !met
-          CoD.system_emit t('cod.reqs_not_met_for_stat', stat: stat['name'], reqs: stat['reqs']), client
+          Curseborne.system_emit t('curseborne.reqs_not_met_for_stat', stat: stat['name'], reqs: stat['reqs']), client
         else
-          CoD.system_emit t('cod.reqs_met_for_stat', stat: stat['name']), client, nil, :info
+          Curseborne.system_emit t('curseborne.reqs_met_for_stat', stat: stat['name']), client, nil, :info
         end
       end
     end

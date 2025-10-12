@@ -9,10 +9,10 @@ module AresMUSH
       end
 
       {
-        is_st: CoD.is_st?(viewer),
+        is_st: Curseborne.is_st?(viewer),
         char: sheet,
-        config: Global.read_config('cod', 'client'),
-        settings: viewer.cod_settings
+        config: Global.read_config('curseborne', 'client'),
+        settings: viewer.curseborne_settings
       }
     end
   end

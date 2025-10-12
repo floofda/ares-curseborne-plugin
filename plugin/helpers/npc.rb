@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
 
     def self.is_npc? obj
       return true if obj.class.name == 'AresMUSH::Npc'

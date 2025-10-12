@@ -1,9 +1,9 @@
 module AresMUSH
-  module CoD
+  module Curseborne
 
     def self.set_attribute(sheet, attr, set = false)
       attr = attr.with_indifferent_access
-      s_attr = sheet.cod_attributes.find(name: attr[:name]).first
+      s_attr = sheet.curseborne_attributes.find(name: attr[:name]).first
       if !s_attr
         s_attr = Attribute.create(name: attr[:name], category: attr[:category], type: attr[:type], sheet: sheet)
       end
@@ -145,7 +145,7 @@ module AresMUSH
     end
 
     def self.set_species_stats(sheet)
-      base = Global.read_config('cod', 'species', 'human')
+      base = Global.read_config('curseborne', 'species', 'human')
       config = get_template_config(sheet.template)
       min = config.dig('power', 'min')
       sheet.update(size: base['size'], speed: base['speed'], power: min || 0)
@@ -154,7 +154,7 @@ module AresMUSH
     end
 
     def self.set_derived_stats(sheet)
-      base = Global.read_config('cod', 'species', 'human')
+      base = Global.read_config('curseborne', 'species', 'human')
       sheet = Sheet[sheet.id]
       config = get_template_config(sheet.template)
       set_field(sheet, 'health', get_rating(sheet, 'size') + get_rating(sheet, 'stamina'))
@@ -244,7 +244,7 @@ module AresMUSH
       category = category&.downcase
 
       if category.nil? || category == 'attribute'
-        attr = sheet.cod_attributes.find(name: get_from_list(attr_names, primary)).first
+        attr = sheet.curseborne_attributes.find(name: get_from_list(attr_names, primary)).first
         return attr, :attribute if attr
       end
 

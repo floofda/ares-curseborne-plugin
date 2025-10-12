@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
 
     def self.init_health_track(sheet)
       sheet.update(health_track: Array.new(get_field(sheet, :health), 0))

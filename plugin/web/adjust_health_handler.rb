@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class AdjustHealthHandler
       def handle(request)
         scene = Scene[request.args['id']]
@@ -14,12 +14,12 @@ module AresMUSH
         return { c_error: t('webportal.not_found') } if !scene
         return { c_error: t('scenes.access_not_allowed') } if !Scenes.can_read_scene? enactor, scene
         return { c_error: t('scenes.scene_already_completed') } if scene.completed
-        if !CoD.is_st?(enactor) && (CoD.is_npc?(target) && target.creator_id != enactor.id)
-          return { c_error: t('cod.no_permission_to_change_x', name: target.name) }
+        if !Curseborne.is_st?(enactor) && (Curseborne.is_npc?(target) && target.creator_id != enactor.id)
+          return { c_error: t('curseborne.no_permission_to_change_x', name: target.name) }
         end
 
         data = request.args
-        res, error = CoD.build_adjust_health_emit({
+        res, error = Curseborne.build_adjust_health_emit({
           enactor: enactor,
           char: target&.name || enactor.name,
           value: data['value'].to_i,
@@ -27,7 +27,7 @@ module AresMUSH
         })
 
         return { c_error: error } if error
-        CoD.emit_message res, nil, scene.room, true
+        Curseborne.emit_message res, nil, scene.room, true
         {}
       end
     end

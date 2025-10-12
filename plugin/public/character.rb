@@ -3,11 +3,11 @@ module AresMUSH
     attribute :s_settings
     reference :sheet, "AresMUSH::Sheet"
 
-    def cod_settings= settings
+    def curseborne_settings= settings
       self.s_settings = JSON(settings || '{}')
     end
 
-    def cod_settings
+    def curseborne_settings
       JSON.parse(self.s_settings || '{}', symbolize_names: true).with_indifferent_access
     end
 

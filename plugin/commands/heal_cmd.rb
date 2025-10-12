@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class HealCmd
       include CommandHandler
 
@@ -7,7 +7,7 @@ module AresMUSH
 
       def parse_args
         args = cmd.parse_args(/(?<arg1>[^\/]+)?\/?(?<arg2>[^\=]+)?\=?(?<arg3>.+)?/)
-        if CoD.is_numeric? args.arg1
+        if Curseborne.is_numeric? args.arg1
           self.target = enactor_name
           self.amount = integer_arg(args.arg1)
         else
@@ -22,14 +22,14 @@ module AresMUSH
       end
 
       def handle
-        if self.target != enactor_name && !CoD.is_st?(enactor)
-          return CoD.system_emit t('cod.permission_denied'), client
+        if self.target != enactor_name && !Curseborne.is_st?(enactor)
+          return Curseborne.system_emit t('curseborne.permission_denied'), client
         end
 
         opts = { enactor: enactor, char: self.target, value: self.amount, type: cmd.switch }
-        msg, error = CoD.build_adjust_health_emit(opts)
-        return CoD.system_emit(error, client) if error
-        CoD.emit_message msg, client, enactor_room
+        msg, error = Curseborne.build_adjust_health_emit(opts)
+        return Curseborne.system_emit(error, client) if error
+        Curseborne.emit_message msg, client, enactor_room
       end
     end
   end

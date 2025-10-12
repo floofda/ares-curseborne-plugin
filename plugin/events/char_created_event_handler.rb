@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class CharCreatedEventHandler
       def on_event(event)
         char = Character[event.char_id]

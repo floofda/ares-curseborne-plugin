@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
     class RollCmd
       include CommandHandler
 
@@ -15,7 +15,7 @@ module AresMUSH
         if !switches.empty?
           invalid = switches - allowed_switches
           if !invalid.empty?
-            return CoD.system_emit t('cod.invalid_roll_switches', switches: invalid.join(', ')), client
+            return Curseborne.system_emit t('curseborne.invalid_roll_switches', switches: invalid.join(', ')), client
           end
         end
 
@@ -41,22 +41,22 @@ module AresMUSH
       end
 
       def handle
-        if self.char != enactor_name && !CoD.is_st?(enactor)
-          return CoD.system_emit t('cod.permission_denied'), client
+        if self.char != enactor_name && !Curseborne.is_st?(enactor)
+          return Curseborne.system_emit t('curseborne.permission_denied'), client
         end
 
         char = Character.named(self.char)
-        return CoD.system_emit(t('cod.invalid_character', char: self.char), client) if !char
+        return Curseborne.system_emit(t('curseborne.invalid_character', char: self.char), client) if !char
 
         if !char.is_approved?
-          return CoD.system_emit t('cod.character_must_be_approved', name: char.name), client
+          return Curseborne.system_emit t('curseborne.character_must_be_approved', name: char.name), client
         end
 
-        if self.wp && (CoD.get_rating(char.sheet, 'curr_wp') < 1)
-          return CoD.system_emit t('cod.insufficient_resource', type: 'Willpower'), client
+        if self.wp && (Curseborne.get_rating(char.sheet, 'curr_wp') < 1)
+          return Curseborne.system_emit t('curseborne.insufficient_resource', type: 'Willpower'), client
         end
 
-        res, error, dice = CoD.build_roll_emit({
+        res, error, dice = Curseborne.build_roll_emit({
           enactor: enactor,
           char: char,
           target: self.target,
@@ -69,9 +69,9 @@ module AresMUSH
           target_roll_str: self.target_roll_str
         })
 
-        return CoD.system_emit(error, client) if error
-        CoD.roll_notify(enactor_room.scene, char, dice) if enactor_room.scene
-        CoD.emit_message(res, client, enactor_room, 'roll results')
+        return Curseborne.system_emit(error, client) if error
+        Curseborne.roll_notify(enactor_room.scene, char, dice) if enactor_room.scene
+        Curseborne.emit_message(res, client, enactor_room, 'roll results')
       end
     end
   end

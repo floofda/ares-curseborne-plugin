@@ -1,5 +1,5 @@
 module AresMUSH
-  module CoD
+  module Curseborne
 
     def self.app_review_demon(cg_sheet)
       config = get_template_config('demon').with_indifferent_access
@@ -19,15 +19,15 @@ module AresMUSH
 
     def self.check_demon_embeds_and_exploits(cg_sheet, config, errors)
       embeds = cg_sheet.dig('embeds')
-      return t('cod.must_have_at_least_one_embed') if embeds.nil?
+      return t('curseborne.must_have_at_least_one_embed') if embeds.nil?
       embed_names = embeds.map { |e| e['name'] }
       exploits = cg_sheet.dig('exploits') || []
       exploits.each { |e|
         if !embed_names.include? e['spec']
-          errors << t('cod.no_correlating_embed_found', name: e['name'])
+          errors << t('curseborne.no_correlating_embed_found', name: e['name'])
         end
       }
-      errors << t('cod.must_have_at_least_one_embed') if embeds.size <= 0
+      errors << t('curseborne.must_have_at_least_one_embed') if embeds.size <= 0
     end
 
     def self.check_demon_form_abilities(cg_sheet, config, errors)
@@ -37,7 +37,7 @@ module AresMUSH
           next if !f['category']
           k.start_with? f['category'][0..5]&.downcase
         }.size
-        errors << t('cod.must_have_x_of_y_z_found', size: v, name: k, curr: count) if count != v
+        errors << t('curseborne.must_have_x_of_y_z_found', size: v, name: k, curr: count) if count != v
       }
     end
 
