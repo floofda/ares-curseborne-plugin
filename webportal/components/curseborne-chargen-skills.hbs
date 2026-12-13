@@ -6,9 +6,8 @@
   <div class="row">
     <div class="col">
       <div class="cg-header">
-        <em>Mental</em>
       </div>
-      {{#each this.mental as |s|}}
+      {{#each this.column_one as |s|}}
       <CurseborneFillbox @rating={{s.rating}} @ratingName={{s.name}} @minRating={{this.cg_info.min_skill}}
         @maxRating={{this.cg_info.max_skill}} @updated={{action "skillChanged" }}>
         <em>{{s.name}}</em>
@@ -17,22 +16,8 @@
     </div>
     <div class="col">
       <div class="cg-header">
-        <em>Physical</em>
       </div>
-      {{#each this.physical as |s|}}
-      <div class="row">
-        <CurseborneFillbox @rating={{s.rating}} @ratingName={{s.name}} @minRating={{this.cg_info.min_skill}}
-          @maxRating={{this.cg_info.max_skill}} @updated={{action "skillChanged" }}>
-          <em>{{s.name}}</em>
-        </CurseborneFillbox>
-      </div>
-      {{/each}}
-    </div>
-    <div class="col">
-      <div class="cg-header">
-        <em>Social</em>
-      </div>
-      {{#each this.social as |s|}}
+      {{#each this.column_two as |s|}}
       <div class="row">
         <CurseborneFillbox @rating={{s.rating}} @ratingName={{s.name}} @minRating={{this.cg_info.min_skill}}
           @maxRating={{this.cg_info.max_skill}} @updated={{action "skillChanged" }}>

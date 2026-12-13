@@ -1,6 +1,6 @@
 <div class="card curseborne-ability-card">
   <div class="card-header">
-    <b>{{this.ability.name}}</b> {{#if this.ability.spec}}({{this.ability.spec}}){{/if}}
+    <b>{{this.ability.name}}</b>
   </div>
   <div class="card-body">
     <div class="row">
@@ -15,27 +15,15 @@
       {{/if}}
       {{/each-in}}
       {{else}}
-      {{#if (or this.ability_data.cost this.ability_data.action this.ability_data.pool)}}
+      {{#if (or this.ability_data.cost)}}
       <div class="col">
         {{#if this.ability_data.cost}}
         <em>Cost:</em> <span>{{this.ability_data.cost}}</span>
         <br>
         {{/if}}
-        {{#if this.ability_data.action}}
-        <em>Action:</em> <span>{{this.ability_data.action}}</span>
-        <br>
-        {{/if}}
-        {{#if this.ability_data.pool}}
-        <em>Pool:</em> <span>{{this.ability_data.pool}}</span>
-        {{/if}}
       </div>
       {{/if}}
       {{/if}}
-      <div class="d-flex justify-content-end">
-        <div class="cg-tip">
-          {{this.ability_data.book}} p.{{this.ability_data.page}}
-        </div>
-      </div>
     </div>
   </div>
 </div>

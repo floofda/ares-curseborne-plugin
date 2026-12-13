@@ -1,16 +1,16 @@
 ---
 curseborne:
   attributes:
-    - name: Intelligence
+    - name: Intellect
       category: mental
       type: power
-    - name: Wits
+    - name: Cunning
       category: mental
       type: finesse
     - name: Resolve
       category: mental
       type: resistance
-    - name: Strength
+    - name: Might
       category: physical
       type: power
     - name: Dexterity

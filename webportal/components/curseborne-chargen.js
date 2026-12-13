@@ -27,11 +27,11 @@ export default Component.extend({
         ? `curseborne-chargen-${this.selectedTemplate.replace('-', '')}`.toLowerCase()
         : null,
     );
+    
+    console.log(this);
+
     if (!this.cg_sheet.concept) {
       this.set('cg_sheet.concept', '');
-    }
-    if (!this.cg_sheet.anchors) {
-      this.set('cg_sheet.anchors', A());
     }
     if (!this.cg_sheet.fields && this.template_info.fields) {
       this.set(
@@ -99,9 +99,6 @@ export default Component.extend({
     },
     setConcept(event) {
       this.set('cg_sheet.concept', event.srcElement.value);
-    },
-    addAnchor(index, event) {
-      this.set(`cg_sheet.anchors.${index}`, event.srcElement.value);
     },
     setClassification(classification, type) {
       this.set(`cg_sheet.classifications.${classification}`, type);

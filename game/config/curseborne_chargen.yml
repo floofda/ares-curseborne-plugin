@@ -15,21 +15,14 @@ curseborne:
       tertiary: 4
     specialties: 3
     allowed_templates:
-    - Changeling
-    - Demon
-    - Mage
-    - Mortal
-    - Atariya
-    - Fae-Touched
-    - Proximus
-    - Psychic Vampire
-    - Sleepwalker
-    - Stigmatic
-    m_plus:
-    - Atariya
-    - Psychic Vampire
-    - Sleepwalker
-    - Stigmatic
+    - Hungry
+    - Dead
+    - Outcast
+    - Primal
+    - Sorcerer
+    basics_blurb: 'TBD'
+    concept_blurb: 'Define your character with a one-line blurb that describes who they are and what they do'
+    primary_blurb: 'Choose your Family'
     attributes_blurb: 'There are three categories of attributes: Mental, Physical
       and Social. Prioritize each category according to your character needs, distributing
       5, 4, 3 dots respectively to each of your primary, secondary and tertiary priorities.
@@ -45,3 +38,4 @@ curseborne:
       Merits requiring additional info should be kept succinct, one or two words in
       most  circumstances. If you need more space, such as with Professional Training,  please
       make use of the Notes tab of the Ledger pane in your Profile. Points to spend: '
+    ability_blurb: 'Your character starts with 3 spells.'

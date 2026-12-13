@@ -1,0 +1,61 @@
+---
+curseborne:
+  hungry:
+    sphere: Hungry
+    power: Entanglement
+    resource: Curse Dice
+    resource_pool: 
+    - 0
+    - 5
+    - 7
+    - 7
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    morality: Integrity
+    start_morality: 7
+    abilities:
+    - name: Spell
+      plural: Spells
+      key: spells
+      config: spells
+    spells: 3
+    spell_group: Predation
+    merits: 10
+    major_attr:
+      mental: 2
+      physical: 4
+      social: 4
+    minor_attr:
+      mental: 0
+      physical: 3
+      social: 1
+    path_skills: 
+    - Close Combat
+    - Empathy
+    - Larceny
+    - Persuasion
+    classifications: 
+      primary: Family
+    secondary_desc: 
+    fields: 
+    - name: Major Path
+      display: true
+      desc: 'Choose whether your Lineage or Family is your Major Path'
+      values: 
+      - name: Lineage
+      - name: Family
+    family:
+    - name: Ascetics
+    - name: Black Hearts
+    - name: Gaki
+    - name: Heirs
+    - name: House Bathory
+    - name: Iscariots
+    - name: Vorare
+    chargen_ability_blurb: Your character begins with 3 spells.
+    hungry_ability_blurb: Your character begins with 3 spells.
