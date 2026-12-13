@@ -91,6 +91,7 @@ en:
     specialty_already_exists: '%{name} specialty already exists'
 
     # CHARGEN
+    spell_count: < You must select %{spells} spells >
 
     # Changeling
     changeling_contract_count: < You must select %{common} Common contracts >

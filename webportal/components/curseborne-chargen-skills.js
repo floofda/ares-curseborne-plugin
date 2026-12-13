@@ -40,6 +40,12 @@ export default Component.extend({
       this.set('cg_sheet.specialties', A(cg_specs));
     }
   },
+  column_one: computed('cg_sheet.skills.@each.rating', function () {
+    return this.skillsByCategory('column_one');
+  }),
+  column_two: computed('cg_sheet.skills.@each.rating', function () {
+    return this.skillsByCategory('column_two');
+  }),
   mental: computed('cg_sheet.skills.@each.rating', function () {
     return this.skillsByCategory('mental');
   }),

@@ -2,7 +2,7 @@ import { A } from '@ember/array';
 import { computed } from '@ember/object';
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
-import { prettyPrintPrereqs } from './curseborne-chargen';
+import { prettyPrintPrereqs } from '../curseborne-chargen';
 
 export default Component.extend({
   tagName: '',

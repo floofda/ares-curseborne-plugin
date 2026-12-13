@@ -1,0 +1,482 @@
+---
+curseborne:
+  spells:
+  - name: Dissonance
+    group: Haunting
+    category: Emotional Manipulation
+    attunements: 
+    - Emotional
+    - Psychic
+    cost: Bleed 1 curse die
+  - name: Homewrecker
+    group: Haunting
+    category: Emotional Manipulation
+    attunements: 
+    - Emotional
+    - Shared (The Black Hearts), Ruin
+    cost: Bleed 1 curse die
+  - name: Mental Fortitude
+    group: Haunting
+    category: Emotional Manipulation
+    attunements: Emotional, Psychic, Shared (Sorcerers)
+    cost: Hold 3 curse dice
+  - name: Quiet Space
+    group: Haunting
+    category: Emotional Manipulation
+    attunements: Emotional, Magical, Shared (The Network)
+    cost: Bleed 1 curse die
+  - name: Provocation
+    group: Haunting
+    category: Emotional Manipulation
+    attunements: Emotional, Shared (Iscariots), Ruin
+    cost: Bleed 1 curse die
+  - name: Commune
+    group: Haunting
+    category: Incorporeality
+    attunements: Liminal, Psychic, Shared (Gaki)
+    cost: Hold 2 curse dice
+  - name: Creepy Doll
+    group: Haunting
+    category: Incorporeality
+    attunements: Liminal
+    cost: Bleed 1 curse die
+  - name: Manifestation
+    group: Haunting
+    category: Incorporeality
+    attunements: Liminal
+    cost: Hold 2 curse dice
+  - name: Shared Senses
+    group: Haunting
+    category: Incorporeality
+    attunements: Psychic, Shared (Heirs), Support
+    cost: Bleed 1 curse die
+  - name: Soul Scry
+    group: Haunting
+    category: Incorporeality
+    attunements: Emotional, Magical, Shared (Sorcerers)
+    cost: Bleed 1 curse die
+  - name: As Smoke
+    group: Haunting
+    category: Metaphysics
+    attunements: Liminal, Shared (The Faceless), Ruin
+    cost: Bleed 1 curse die
+  - name: Haunted Ground
+    group: Haunting
+    category: Metaphysics
+    attunements: Magical, Psychic, Ruin
+    cost: Bleed 2 curse dice
+  - name: Memoryscape
+    group: Haunting
+    category: Metaphysics
+    attunements: Liminal, Psychic, Shared (Ascetics)
+    cost: Bleed 1 curse die
+  - name: Through Time
+    group: Haunting
+    category: Metaphysics
+    attunements: Liminal, Shared (Unburdened), Support
+    cost: Bleed 1 curse die
+  - name: Universal Keyhole
+    group: Haunting
+    category: Metaphysics 
+    attunements: Magical, Physical, Shared (Primal)
+    cost: Hold 2 curse dice
+  - name: Blood Offering
+    group: Predation
+    category: Vital Force
+    attunements: Elemental, Magical, Shared (Reeves)
+    cost: Hold 2 curse dice
+  - name: Foul Humors
+    group: Predation
+    category: Vital Force
+    attunements: Physical, Shared (Hydes)
+    cost: Bleed 1 curse dice
+  - name: Life Bridge
+    group: Predation
+    category: Vital Force
+    attunements: Liminal, Physical
+    cost: Bleed 1 curse die
+  - name: Red Death
+    group: Predation
+    category: Vital Force
+    attunements: Elemental, Magical
+    cost: Bleed 1 curse die
+  - name: Vital Flow
+    group: Predation
+    category: Vital Force
+    attunements: Magical, Physical, Support
+    cost: Bleed 2 curse dice
+  - name: Bestial Familiar
+    group: Predation
+    category: The Iron Edict
+    attunements: Psychic, Shared (Primal)
+    cost: Bleed 1 curse die
+  - name: Dire Command
+    group: Predation
+    category: The Iron Edict
+    attunements: Psychic, Shared (Outcasts), Shared (Primal)
+    cost: Bleed 1 curse die
+  - name: Inhabit the Beast
+    group: Predation
+    category: The Iron Edict
+    attunements: Magical, Shared (Dead), Shared (Primal)
+    cost: Bleed 1 curse die
+  - name: Instill Dread
+    group: Predation
+    category: The Iron Edict
+    attunements: Emotional, Ruin
+    cost: Bleed 1 curse die
+  - name: Tabula Rasa
+    group: Predation
+    category: The Iron Edict
+    attunements: Psychic, Shared (Archivists)
+    cost: Bleed 1 curse die
+  - name: Ebon Step
+    group: Predation
+    category: Smoke and Shadow
+    attunements: Physical
+    cost: Bleed 1 curse
+  - name: Embraced by Darkness
+    group: Predation 
+    category: Smoke and Shadow
+    attunements: Elemental, Magical, Shared (Dead), Shared (Outcasts)
+    cost: Hold 2 curse dice
+  - name: Gloomhold
+    group: Predation
+    category: Smoke and Shadow
+    attunements: Elemental, Shared (Poltergeists), Ruin
+    cost: Hold 2 curse dice
+  - name: Personal Predator
+    group: Predation
+    category: Smoke and Shadow
+    attunements: Liminal, Psychic, Shared (Raptors)
+    cost: Bleed 2 curse dice
+  - name: Tenebrous Sight
+    group: Predation
+    category: Smoke and Shadow
+    attunements: Elemental, Shared (The Eight Hands)
+    cost: Hold 2 curse dice
+  - name: Archonic Voice
+    group: Manifestation
+    category: Mayhem
+    attunements: Emotional, Shared (Hungry), Ruin
+    cost: Bleed 1 curse die
+  - name: Devil's Bargain
+    group: Manifestation
+    category: Mayhem
+    attunements: Emotional, Psychic
+    cost: Hold 3 curse dice
+  - name: Implacable Pursuer
+    group: Manifestation
+    category: Mayhem
+    attunements: Physical, Shared (Primal)
+    cost: Hold 2 curse dice
+  - name: Soul Contract
+    group: Manifestation
+    category: Mayhem
+    attunements: Emotional, Psychic, Ruin
+    cost: Bleed 1 curse die
+  - name: Supernal Aim
+    group: Manifestation
+    category: Mayhem
+    attunements: Magical, Shared (Zeds)
+    cost: Hold 2 curse dice
+  - name: Assistive Construct
+    group: Manifestation
+    category: Summoning
+    attunements: Liminal
+    cost: Bleed 1 curse die
+  - name: Burning Halo
+    group: Manifestation
+    category: Summoning
+    attunements: Elemental, Shared (Vorare)
+    cost: Hold 2 curse dice
+  - name: Elemental Cloak
+    group: Manifestation
+    category: Summoning
+    attunements: Elemental, Shared (Sorcerers)
+    cost: Hold 3 curse dice
+  - name: Weather Control
+    group: Manifestation
+    category: Summoning
+    attunements: Elemental, Liminal, Shared (Primal), Shared (Sorcerers), Ruin
+    cost: Bleed 1 curse die
+  - name: Weaponmaster's Blade
+    group: Manifestation
+    category: Summoning
+    attunements: Liminal, Physical
+    cost: Bleed 1 curse die
+  - name: Bulletproof Heart
+    group: Manifestation
+    category: Physical Perfection
+    attunements: Emotional
+    cost: Bleed 1 curse die
+  - name: Executive Function
+    group: Manifestation
+    category: Physical Perfection
+    attunements: Physical
+    cost: Hold 2 curse dice
+  - name: Flowing Movement
+    group: Manifestation
+    category: Physical Perfection
+    attunements: Physical, Shared (Spawn of Vodnik) 
+    cost: Hold 3 curse dice
+  - name: Many Faces
+    group: Manifestation
+    category: Physical Perfection
+    attunements: Liminal, Physical, Shared (Sorcerers), Shared (Hungry)
+    cost: Bleed 1 curse die
+  - name: Swift Defense
+    group: Manifestation
+    category: Physical Perfection
+    attunements: Physical, Shared (Primal)
+    cost: Bleed 1 curse die
+  - name: Aspect of the Beast
+    group: Maelstrom
+    category: Mutable Form
+    attunements: Physical, Shared (Hungry)
+    cost: Hold 2 curse dice
+  - name: Bestial Voice
+    group: Maelstrom
+    category: Mutable Form
+    attunements: Emotional, Shared (Hungry)
+    cost: Hold 2 curse dice
+  - name: Force of Nature
+    group: Maelstrom
+    category: Mutable Form
+    attunements: Elemental, Physical
+    cost: Bleed 1 curse die
+  - name: Impenetrable Skin
+    group: Maelstrom
+    category: Mutable Form
+    attunements: Physical, Shared (Battleground Angels)
+    cost: Bleed 1 curse die
+  - name: Precise Transformation
+    group: Maelstrom
+    category: Mutable Form
+    attunements: Liminal, Physical
+    cost: Bleed 1 curse die
+  - name: Kinetic Focus
+    group: Maelstrom
+    category: Depthless Fury
+    attunements: Elemental, Physical, Shared (Furies)
+    cost: Bleed 1 curse die
+  - name: Master of Beasts
+    group: Maelstrom
+    category: Depthless Fury
+    attunements: Liminal, Psychic, Shared (Dead), Shared (Hungry), Ruin
+    cost: Bleed 1 curse die
+  - name: Pack Leader
+    group: Maelstrom 
+    category: Depthless Fury
+    attunements: Emotional, Shared (The Premiere), Support
+    cost: Hold 4 curse dice
+  - name: Predator's Roar
+    group: Maelstrom
+    category: Depthless Fury
+    attunements: Emotional, Shared (House Bathory), Support
+    cost: Bleed 2 curse dice
+  - name: Scent of Danger
+    group: Maelstrom
+    category: Depthless Fury
+    attunements: Emotional, Shared (Hungry), Ruin
+    cost: Hold 3 curse dice
+  - name: Agitation
+    group: Maelstrom
+    category: The Stranger
+    attunements: Emotional, Liminal, Ruin
+    cost: Bleed 1 curse die
+  - name: Hidden Things
+    group: Maelstrom
+    category: The Stranger
+    attunements: Magical, Shared (Leage of the Hidden Crossroads)
+    cost: Bleed 1 curse die
+  - name: Nightmares
+    group: Maelstrom
+    category: The Stranger
+    attunements: Psychic, Shared (Poltergeists)
+    cost: Bleed 1 curse die
+  - name: Silver Tongue
+    group: Maelstrom
+    category: The Stranger
+    attunements: Emotional, Shared (Outcasts)
+    cost: Bleed 1 curse die
+  - name: Unreality
+    group: Maelstrom
+    category: The Stranger
+    attunements: Liminal, Psychic, Shared (Shades)
+    cost: Bleed 1 curse die
+  - name: Transmutation
+    group: Invocation
+    category: Acquisition
+    attunements: Magical, Shared (Munificents)
+    cost: Bleed 1 curse die
+  - name: Instant Gratification
+    group: Invocation
+    category: Acquisition
+    attunements: Liminal, Shared (Outcasts)
+    cost: Bleed 1 curse die
+  - name: Social Saboteur
+    group: Invocation
+    category: Acquisition
+    attunements: Emotional, Ruin
+    cost: Bleed 1 curse die
+  - name: Sympatico
+    group: Invocation
+    category: Acquisition
+    attunements: Magical, Shared (Wardens), Support
+    cost: Hold 2 curse dice
+  - name: Seize the Spotlight
+    group: Invocation
+    category: Acquisition
+    attunements: Emotional, Shared (Mavens), Ruin
+    cost: Bleed 2 curse dice
+  - name: Envenom
+    group: Invocation
+    category: Biomancy
+    attunements: Magical, Shared (Chimerae)
+    cost: Hold 2 curse dice
+  - name: Photosynses
+    group: Invocation
+    category: Biomancy
+    attunements: Liminal, Shared (Keepers of the Broken Vine)
+    cost: Hold 2 curse dice
+  - name: Preservation
+    group: Invocation
+    category: Biomancy
+    attunements: Liminal, Support
+    cost: Bleed 1 curse die
+  - name: Proliferate
+    group: Invocation
+    category: Biomancy
+    attunements: Magical, Support
+    cost: Bleed 1 curse die
+  - name: Regrowth
+    group: Invocation
+    category: Biomancy
+    attunements: Physical, Shared (League of the Hidden Crossroads), Support 
+    cost: Bleed 1 curse die
+  - name: Drain Quality
+    group: Invocation
+    category: Consuming Siphon
+    attunements: Psychic, Shared (Outcasts), Ruin
+    cost: Bleed 2 curse dice
+  - name: Experience Mine
+    group: Invocation
+    category: Consuming Siphon
+    attunements: Liminal, Psychic, Shared (Dead)
+    cost: Bleed 2 dice
+  - name: Life Absorption
+    group: Invocation
+    category: Consuming Siphon
+    attunements: Magical
+    cost: Bleed 2 curse dice
+  - name: Mental Vivisection
+    group: Invocation
+    category: Consuming Siphon
+    attunements: Magical, Psychic, Shared (Hungry)
+    cost: Bleed 1 curse die
+  - name: Power Tap
+    group: Invocation
+    category: Consuming Siphon
+    attunements: Psychic
+    cost: Hold 3 curse dice
+  - name: Hallucination
+    group: Invocation
+    category: Illusion
+    attunements: Psychic, Shared (Dead)
+    cost: Bleed 1 curse die
+  - name: Body Double
+    group: Invocation
+    category: Illusion
+    attunements: Liminal, Shared Munificents
+    cost: Bleed 1 curse die
+  - name: Camouflage
+    group: Invocation
+    category: Illusion
+    attunements: Liminal, Physical, Shared (The Eight Hands)
+    cost: Hold 2 curse dice
+  - name: Overload
+    group: Invocation
+    category: Illusion
+    attunements: Psychic, Shared (Sphinx)
+    cost: Bleed 1 curse die
+  - name: Prestige
+    group: Invocation
+    category: Illusion
+    attunements: Magical
+    cost: Hold 3 curse dice
+  - name: Forbidden Temptation
+    group: Invocation
+    category: Spiritualism
+    attunements: Emotional, Psychic, Shared (Gaki)
+    cost: Bleed 2 curse dice
+  - name: Formless Barricade
+    group: Invocation
+    category: Spiritualism
+    attunements: Liminal
+    cost: Bleed 1 curse die
+  - name: Present Dismissal
+    group: Invocation
+    category: Spiritualism
+    attunements: Magical, Shared (Hungry)
+    cost: Bleed 1 curse die
+  - name: Psychic Barrage
+    group: Invocation
+    category: Spiritualism
+    attunements: Psychic, Shared (Dead)
+    cost: Bleed 1 curse die
+  - name: Ring Silent Bells
+    group: Invocation
+    category: Spiritualism
+    attunements: Psychic, Shared (Outcasts)
+    cost: Bleed 1 curse die
+  - name: Extradimensional Pocket
+    group: Invocation
+    category: Telelocation
+    attunements: Magical, Liminal
+    cost: Bleed 1 curse die
+  - name: Flit
+    group: Invocation
+    category: Telelocation
+    attunements: Magical, Shared (Dead)
+    cost: Bleed 1 curse die
+  - name: Portal
+    group: Invocation
+    category: Telelocation
+    attunements: Magical, Shared (Nephilim)
+    cost: Bleed 1 curse die
+  - name: Telekinesis
+    group: Invocation
+    category: Telelocation
+    attunements: Liminal, Magical, Shared (Dead)
+    cost: Bleed 1 curse die
+  - name: Teleport
+    group: Invocation
+    category: Telelocation
+    attunements: Magical
+    cost: Bleed 1 curse die
+  - name: Bombardment
+    group: Invocation
+    category: Thaumaturgy
+    attunements: Elemental, Shared (Get of Lyka), Ruin
+    cost: Bleed 1 curse die
+  - name: Alter Fate
+    group: Invocation
+    category: Thaumaturgy
+    attunements: Emotional, Magical 
+    cost: Bleed 1 curse die
+  - name: Elemental Armor
+    group: Invocation
+    category: Thaumaturgy
+    attunements: Elemental, Shared (Primal), Shared (Outcasts)
+    cost: Bleed 1 curse die
+  - name: Summon Imp
+    group: Invocation
+    category: Thaumaturgy
+    attunements: Elemental, Liminal, Shared (Outcasts)
+    cost: Bleed 1 curse die
+  - name: Time Warp
+    group: Invocation
+    category: Thaumaturgy
+    attunements: Magical, Support
+    cost: Bleed 1 curse die

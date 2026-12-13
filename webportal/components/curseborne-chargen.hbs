@@ -1,8 +1,6 @@
 <ul class="nav nav-tabs" role="tablist">
   <li role="presentation" class="nav-item"><a href="#setup" aria-controls="setup" role="tab" data-bs-toggle="tab"
       class="nav-link active">Setup</a></li>
-  <li role="presentation" class="nav-item"><a href="#basics" aria-controls="basics" role="tab" data-bs-toggle="tab"
-      class="nav-link">Basics</a></li>
   {{#if (or this.template_info.classifications this.template_info.fields)}}
   <li role="presentation" class="nav-item"><a href="#template" aria-controls="template" role="tab" data-bs-toggle="tab"
       class="nav-link">{{this.char.custom.sheet.template}} Basics</a></li>
@@ -35,32 +33,42 @@
     <button name="reset" {{action 'setupTemplate' }} class="btn btn-primary">Setup Template</button>
   </div>
 
-  <div role="tabpanel" class="tab-pane" id="basics">
+  <div role="tabpanel" class="tab-pane" id="template">
     <div class="p-2">
       <div style="font-size:larger">Concept</div>
+      <div class="cg-tip">
+        <AnsiFormat @text={{this.cg_info.concept_blurb}} />
+      </div>
       <input type="text" size="25" value={{this.cg_sheet.concept}} oninput={{action "setConcept" }} />
     </div>
+    {{#each this.template_info.fields as |s index|}}
     <div class="p-2">
-      <div style="font-size:larger">Anchors</div>
-      <input type="text" size="25" value={{(get this.cg_sheet.anchors 0)}}
-        placeholder={{this.template_info.anchors.0.name}} oninput={{action "addAnchor" 0}} />
-      <div class="cg-tip">Suggested: {{this.template_info.anchors.0.suggested}}</div>
-      <br>
-      <input type="text" size="25" value={{(get this.cg_sheet.anchors 1)}}
-        placeholder={{this.template_info.anchors.1.name}} oninput={{action "addAnchor" 1}} />
-      <div class="cg-tip">Suggested: {{this.template_info.anchors.1.suggested}}</div>
+      <div style="font-size:larger">{{s.name}}</div>
+      {{#if s.desc}}
+      <div class="cg-tip">
+        <AnsiFormat @text={{(nl2br s.desc)}} />
+      </div>
+      {{/if}}
+      <PowerSelect @options={{s.values}} @searchEnabled={{true}} @searchField="name" @selected={{(get
+        this.cg_sheet.fields index)}} @onChange={{action "updateField" s.name index}} as |field|>
+        {{field.name}}
+      </PowerSelect>
     </div>
-  </div>
-  <div role="tabpanel" class="tab-pane" id="template">
+    {{/each}}
+
     {{#if this.template_info.classifications}}
     <div class="p-2">
       <div style="font-size:larger">{{this.template_info.classifications.primary}}</div>
+      <div class="cg-tip">
+        <AnsiFormat @text={{this.cg_info.primary_blurb}} />
+      </div>
       <PowerSelect @options={{this.primaryClassList}} @searchEnabled={{true}}
         @selected={{this.cg_sheet.classifications.primary}} @onChange={{action "setClassification" 'primary' }} as
         |primary|>
         {{primary}}
       </PowerSelect>
     </div>
+    
     {{#if this.template_info.classifications.secondary}}
     <div class="p-2">
       <div style="font-size:larger">{{this.template_info.classifications.secondary}}</div>
@@ -88,18 +96,8 @@
       <MarkdownEditor @text={{this.cg_sheet.secondary_desc}} />
     </div>
     {{/if}}
-    {{#each this.template_info.fields as |s index|}}
-    <div class="p-2">
-      <div style="font-size:larger">{{s.name}}</div>
-      <div class="cg-tip">
-        <AnsiFormat @text={{(nl2br s.desc)}} />
-      </div>
-      <PowerSelect @options={{s.values}} @searchEnabled={{true}} @searchField="name" @selected={{(get
-        this.cg_sheet.fields index)}} @onChange={{action "updateField" s.name index}} as |field|>
-        {{field.name}}
-      </PowerSelect>
-    </div>
-    {{/each}}
+
+    
   </div>
 
   <div role="tabpanel" class="tab-pane" id="attrs">
@@ -114,6 +112,9 @@
     <CurseborneChargenMerits @cg_sheet={{this.cg_sheet}} @cg_info={{this.cg_info}} @cg_lists={{this.cg_lists}} />
   </div>
   <div role="tabpanel" class="tab-pane" id="abilities">
+    <div class="cg-tip">
+      <AnsiFormat @text={{this.cg_info.ability_blurb}} />
+    </div>
     {{component this.template_component
     cg_sheet=this.cg_sheet cg_info=this.cg_info cg_lists=this.cg_lists
     }}

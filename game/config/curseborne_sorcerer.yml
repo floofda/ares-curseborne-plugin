@@ -1,0 +1,44 @@
+---
+curseborne:
+  sorcerer:
+    sphere: Sorcerer
+    power: Entanglement
+    resource: Curse Dice
+    resource_pool: 
+    - 0
+    - 5
+    - 7
+    - 7
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    morality: Integrity
+    start_morality: 7
+    abilities:
+    - name: Spell
+      plural: Spells
+      key: spells
+      config: spells
+    spells: 3
+    spell_group: Invocation
+    merits: 10
+    classifications: 
+      primary: Family
+    secondary_desc: 
+    fields: 
+    - name: Major Path
+      display: true
+      values: 
+      - name: Lineage
+      - name: Family
+    family:
+    - name: Archivists
+    - name: Faceless
+    - name: Network
+    - name: Premiere
+    - name: Reeves
+    - name: Unburdened
