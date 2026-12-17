@@ -1,6 +1,6 @@
 <BsModalSimple @title="Award Beats" @closeTitle="Cancel" @submitTitle="Award Beats" @size={{null}} @fade={{true}}
-  @open={{this.selectAwardBeats}} @onSubmit={{action "awardBeats" }} @onHide={{action (mut this.selectAwardBeats)
-  false}}>
+  @open={{this.selectAwardBeats}} @onSubmit={{on 'click' this.awardBeats }} @onHide={{on 'click' (fn this.selectAwardBeats
+  false)}}>
 
   <div class="d-flex flex-column mb-1 align-items-center gap-2">
     <div>
@@ -12,7 +12,7 @@
           <div class="w-75 px-2">
             <b>Character</b>
             <PowerSelect @options={{this.selectableChars}} @placeholder="Select Character"
-              @selected={{this.selectedChar.name}} @onChange={{action "selectChar" }} as |c|>
+              @selected={{this.selectedChar.name}} @onChange={{on 'click' this.selectChar }} as |c|>
               {{c}}
             </PowerSelect>
           </div>

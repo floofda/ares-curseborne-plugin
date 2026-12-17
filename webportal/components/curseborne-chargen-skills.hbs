@@ -8,8 +8,12 @@
       <div class="cg-header">
       </div>
       {{#each this.column_one as |s|}}
-      <CurseborneFillbox @rating={{s.rating}} @ratingName={{s.name}} @minRating={{this.cg_info.min_skill}}
-        @maxRating={{this.cg_info.max_skill}} @updated={{action "skillChanged" }}>
+      <CurseborneFillbox 
+        @rating={{s.rating}} 
+        @ratingName={{s.name}} 
+        @minRating={{this.cg_info.min_skill}}
+        @maxRating={{this.cg_info.max_skill}} 
+        @updated={{this.skillChanged}}>
         <em>{{s.name}}</em>
       </CurseborneFillbox>
       {{/each}}
@@ -19,8 +23,12 @@
       </div>
       {{#each this.column_two as |s|}}
       <div class="row">
-        <CurseborneFillbox @rating={{s.rating}} @ratingName={{s.name}} @minRating={{this.cg_info.min_skill}}
-          @maxRating={{this.cg_info.max_skill}} @updated={{action "skillChanged" }}>
+        <CurseborneFillbox 
+          @rating={{s.rating}} 
+          @ratingName={{s.name}} 
+          @minRating={{this.cg_info.min_skill}}
+          @maxRating={{this.cg_info.max_skill}} 
+          @updated={{this.skillChanged}}>
           <em>{{s.name}}</em>
         </CurseborneFillbox>
       </div>
@@ -30,15 +38,17 @@
 </div>
 <div>
   <div class="row p-4">
-    <h6>Specialties</h6>
+    <h6>Role Path Skills</h6>
     {{#each this.specialties as |spec index|}}
-    <div class="col">
-      <PowerSelect @options={{spec.options}} @searchEnabled={{true}} @searchField="skill" placeholder="Select a Skill"
-        @selected={{get this.cg_sheet.specialties index}} @onChange={{action "specSkillChanged" index}} as |s|>
+    <div class="row p-4">
+      <PowerSelect 
+        @options={{spec.options}} 
+        @searchEnabled={{true}} 
+        @searchField="skill" placeholder="Select a Skill"
+        @selected={{get this.cg_sheet.specialties index}} 
+        @onChange={{fn this.specSkillChanged index}} as |s|>
         {{s.skill}}
       </PowerSelect>
-      <input type="text" class="w-100 mt-2" placeholder="Specialty" value={{(get (get this.cg_sheet.specialties
-        index) 'specialty' )}} oninput={{action "addSpecialty" index}} />
       <br>
       <div class="cg-tip pw-2">{{spec.examples}}</div>
     </div>

@@ -3,31 +3,33 @@
 </p>
 
 <div class="container">
-  <button name="addmerit" {{action 'addMerit' }} class="btn btn-primary text-right">Add Merit</button>
+  <button name="addmerit" {{on 'click' this.addMerit }} class="btn btn-primary text-right">Add Merit</button>
 
   <div class="row p-4">
     <br>
     {{#each this.cg_sheet.merits as |m index|}}
     <div class="row">
       <div class="col-1 mt-1">
-        <button name="deletemerit" {{action 'deleteMerit' index}} class="btn btn-sm btn-outline-danger">x</button>
+        <button name="deletemerit" {{on 'click' (fn this.deleteMerit index)}} class="btn btn-sm btn-outline-danger">x</button>
       </div>
       <div class="col-4">
         <div class="w-100">
-          <PowerSelect @options={{m.options}} @searchEnabled={{true}} @searchField="name" placeholder="Select a Merit"
-            @selected={{m}} @onChange={{action "meritChanged" index}} as |merit|>
+          <PowerSelect 
+            @options={{m.options}} 
+            @searchEnabled={{true}} 
+            @searchField="name" placeholder="Select a Merit"
+            @selected={{m}} 
+            @onChange={{fn this.meritChanged index}} as |merit|>
             {{merit.name}}
           </PowerSelect>
         </div>
         {{#if m.name}}
-        <CurseborneFillbox @rating={{m.rating}} @ratingName={{m.name}} @steps={{m.cost}} @updated={{action "meritCostUpdated"
-          }}>
+        <CurseborneFillbox @rating={{m.rating}} @ratingName={{m.name}} @steps={{m.cost}} @updated={{this.meritCostUpdated}}>
         </CurseborneFillbox>
         {{/if}}
         {{#if m.has_spec}}
         <div class="w-100 mt-1">
-          <input class="w-100" type="text" placeholder="Specifics" value={{m.spec}} oninput={{action "addSpecifics"
-            index}} />
+          <input class="w-100" type="text" placeholder="Specifics" value={{m.spec}} oninput={{fn this.addSpecifics index}} />
         </div>
         {{/if}}
       </div>

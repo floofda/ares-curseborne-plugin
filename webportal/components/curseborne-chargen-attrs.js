@@ -1,4 +1,4 @@
-import { computed } from '@ember/object';
+import { action, computed } from '@ember/object';
 import { A } from '@ember/array';
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
@@ -49,7 +49,6 @@ export default Component.extend({
       this.set('cg_sheet.attributes', A(sheet_attrs));
     }
   },
-  actions: {
-    attrChanged() {},
-  },
+  @action 
+  attrChanged() {},
 });

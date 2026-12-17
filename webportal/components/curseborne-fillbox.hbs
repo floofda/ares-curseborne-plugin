@@ -6,14 +6,14 @@
   <div>
     <div class="fs3-rating-control">
       <button class="fs3-skillbutton {{(unless this.showDecrement 'opacity-0')}}" disabled={{(not this.showDecrement)}}
-        {{action "decrement" }}>-</button>
+        {{on 'click' this.decrement }}>-</button>
 
       <div class="fs3-rating-display">
         <CurseborneDots @rating={{this.rating}} @max={{this.maxRating}} />
       </div>
 
       <button class="fs3-skillbutton {{(unless this.showIncrement 'opacity-0')}}" disabled={{(not this.showIncrement)}}
-        {{action "increment" }}>+</button>
+        {{on 'click' this.increment }}>+</button>
     </div>
 
   </div>

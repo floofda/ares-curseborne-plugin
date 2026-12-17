@@ -17,8 +17,12 @@
   <div class="row">
     {{#each this.power as |a|}}
     <div class="col">
-      <CurseborneFillbox @rating={{a.rating}} @ratingName={{a.name}} @minRating={{this.cg_info.min_attr}}
-        @maxRating={{this.cg_info.max_attr}} @updated={{action "attrChanged" }}>
+      <CurseborneFillbox 
+        @rating={{a.rating}} 
+        @ratingName={{a.name}} 
+        @minRating={{this.cg_info.min_attr}}
+        @maxRating={{this.cg_info.max_attr}} 
+        @updated={{this.attrChanged }}>
         <em>{{a.name}}</em>
       </CurseborneFillbox>
     </div>
@@ -27,8 +31,12 @@
   <div class="row">
     {{#each this.finesse as |a|}}
     <div class="col">
-      <CurseborneFillbox @rating={{a.rating}} @ratingName={{a.name}} @minRating={{this.cg_info.min_attr}}
-        @maxRating={{this.cg_info.max_attr}} @updated={{action "attrChanged" }}>
+      <CurseborneFillbox 
+        @rating={{a.rating}} 
+        @ratingName={{a.name}} 
+        @minRating={{this.cg_info.min_attr}}
+        @maxRating={{this.cg_info.max_attr}} 
+        @updated={{this.attrChanged }}>
         <em>{{a.name}}</em>
       </CurseborneFillbox>
     </div>
@@ -37,8 +45,12 @@
   <div class="row">
     {{#each this.resistance as |a|}}
     <div class="col">
-      <CurseborneFillbox @rating={{a.rating}} @ratingName={{a.name}} @minRating={{this.cg_info.min_attr}}
-        @maxRating={{this.cg_info.max_attr}} @updated={{action "attrChanged" this.rating a.name }}>
+      <CurseborneFillbox 
+        @rating={{a.rating}} 
+        @ratingName={{a.name}} 
+        @minRating={{this.cg_info.min_attr}}
+        @maxRating={{this.cg_info.max_attr}} 
+        @updated={{fn this.attrChanged this.rating a.name }}>
         <em>{{a.name}}</em>
       </CurseborneFillbox>
     </div>

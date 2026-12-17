@@ -9,28 +9,28 @@
       <div>
         <b>Background</b><br>
         <input type="text" data-coloris value={{this.diceFormData.background}}
-          onchange={{action 'changeDiceSetting' 'background' }}>
+          onchange={{on 'click' (fn this.changeDiceSetting 'background') }}>
       </div>
       <div>
         <b>Foreground</b><br>
         <input type="text" data-coloris value={{this.diceFormData.foreground}}
-          onchange={{action 'changeDiceSetting' 'foreground' }}>
+          onchange={{on 'click' (fn this.changeDiceSetting 'foreground') }}>
       </div>
       <div>
         <b>Material</b>
         <PowerSelect @options={{this.settings.presets.options.theme_material}} @placeholder="Select Material"
-          @selected={{this.diceFormData.theme_material}} @onChange={{action 'selectMaterial' }} as |m|>
+          @selected={{this.diceFormData.theme_material}} @onChange={{on 'click' this.selectMaterial }} as |m|>
           {{m}}
         </PowerSelect>
       </div>
       <div>
         <b>Texture</b>
         <PowerSelect @options={{this.settings.presets.options.theme_texture}} @placeholder="Select Texture"
-          @selected={{this.diceFormData.theme_texture}} @onChange={{action 'selectTexture' }} as |t|>
+          @selected={{this.diceFormData.theme_texture}} @onChange={{on 'click' this.selectTexture }} as |t|>
           {{t}}
         </PowerSelect>
       </div>
-      <button class="btn btn-primary" onclick={{action 'testRoll' }}>Test Roll</button>
+      <button class="btn btn-primary" onclick={{on 'click' this.testRoll }}>Test Roll</button>
     </div>
 
     <div class="sample">
@@ -39,7 +39,7 @@
 
   </div>
   <div class="footer">
-    <button class="btn btn-primary" onclick={{action 'updateSettings' }}>Update</button>
+    <button class="btn btn-primary" onclick={{on 'click' this.updateSettings }}>Update</button>
   </div>
 </div>
 

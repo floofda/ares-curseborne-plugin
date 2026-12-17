@@ -1,7 +1,8 @@
-import EmberObject, { computed } from '@ember/object';
-import { A } from '@ember/array';
 import Component from '@ember/component';
+import { A } from '@ember/array';
 import { inject as service } from '@ember/service';
+import EmberObject, { action } from '@ember/object';
+import { get } from '@ember/helper';
 
 export const prettyPrintPrereqs = (str = '') => {
   return str
@@ -27,9 +28,6 @@ export default Component.extend({
         ? `curseborne-chargen-${this.selectedTemplate.replace('-', '')}`.toLowerCase()
         : null,
     );
-    
-    console.log(this);
-
     if (!this.cg_sheet.concept) {
       this.set('cg_sheet.concept', '');
     }
@@ -54,6 +52,7 @@ export default Component.extend({
         );
       });
     }
+    console.log(this);
   },
 
   didInsertElement() {
@@ -82,26 +81,34 @@ export default Component.extend({
 
   validateChar: function () {},
 
-  actions: {
-    updateCgSheet() {
-      this.onUpdate();
-    },
-    setupTemplate() {
-      this.setupTemplate();
-    },
-    updateField(field, index, value) {
-      this.set(`template_info.fields.${index}.selected`, value);
-      value.field = field;
-      this.set(`cg_sheet.fields.${index}`, value);
-    },
-    selectTemplate(template) {
-      this.set('selectedTemplate', template);
-    },
-    setConcept(event) {
-      this.set('cg_sheet.concept', event.srcElement.value);
-    },
-    setClassification(classification, type) {
-      this.set(`cg_sheet.classifications.${classification}`, type);
-    },
+  @action
+  updateCgSheet() {
+    this.onUpdate();
+  },
+  @action
+  setupTemplate() {
+    this.setupTemplate();
+  },
+  
+  @action
+  updateField(field, index, value) {
+    this.set(`template_info.fields.${index}.selected`, value);
+    value.field = field;
+    this.set(`cg_sheet.fields.${index}`, value);
+  },
+  
+  @action
+  selectTemplate(template) {
+    this.set('selectedTemplate', template);
+  },
+  
+  @action
+  setConcept(event) {
+    this.set('cg_sheet.concept', event.srcElement.value);
+  },
+  
+  @action
+  setClassification(classification, type) {
+    this.set(`cg_sheet.classifications.${classification}`, type);
   },
 });

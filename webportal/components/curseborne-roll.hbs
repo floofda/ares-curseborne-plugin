@@ -1,5 +1,5 @@
 <BsModalSimple @title="Add Roll" @closeTitle="Cancel" @submitTitle="Roll" @size={{null}} @fade={{true}}
-  @open={{this.selectAddRoll}} @onSubmit={{action "addRoll" }} @onHide={{action (mut this.selectAddRoll) false}}>
+  @open={{this.selectAddRoll}} @onSubmit={{on 'click' this.addRoll }} @onHide={{on 'click' (fn this.selectAddRoll false)}}>
 
   <div class="d-flex mb-1 align-items-center gap-2">
     <div>
@@ -8,7 +8,7 @@
     <div class="w-100 px-2">
       <b>Character</b>
       <PowerSelect @options={{this.selectableChars}} @placeholder="Select Character" @selected={{this.rollChar}}
-        @onChange={{action "selectChar" }} as |c|>
+        @onChange={{on 'click' this.selectChar }} as |c|>
         {{c}}
       </PowerSelect>
     </div>
@@ -30,9 +30,9 @@
   </div>
   <br>
   <div class="text-center">
-    <button onclick={{action "setOpposed" 'vs' }}>VS</button>
-    <button onclick={{action "setOpposed" '@' }}>@</button>
-    <button onclick={{action "setOpposed" }}>Clear</button>
+    <button onclick={{on 'click' (fn this.setOpposed 'vs') }}>VS</button>
+    <button onclick={{on 'click' (fn this.setOpposed '@') }}>@</button>
+    <button onclick={{on 'click' this.setOpposed }}>Clear</button>
   </div>
   <p class="hint text-left font-weight-lighter">Click on VS for comparing successes, @ to subtract from a roll (like
     defense) or Clear to only roll for {{this.rollChar}}.</p>
@@ -47,7 +47,7 @@
     <div class="w-100 px-2">
       <b>Character</b>
       <PowerSelect @options={{this.selectableTargets}} @placeholder="Select Character"
-        @selected={{this.opposedRollChar}} @onChange={{action "selectTarget" }} as |c|>
+        @selected={{this.opposedRollChar}} @onChange={{on 'click' this.selectTarget }} as |c|>
         {{c}}
       </PowerSelect>
     </div>

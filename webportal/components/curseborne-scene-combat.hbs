@@ -6,7 +6,7 @@
     <div class="fly-out-container {{if this.isFlyoutActive 'show'}}">
       <div class="combat-char-overview">
         <div class="d-flex justify-content-end">
-          <button class="btn btn-secondary btn-sm text-center" {{action (mut this.showNpcForm) true }}>
+          <button class="btn btn-secondary btn-sm text-center" {{on 'click' (fn this.showNpcForm true) }}>
             <i class="fa fa-plus" /> NPC
           </button>
         </div>
@@ -16,11 +16,11 @@
           {{#if (and c.is_npc (or this.data.is_st (eq this.data.char.id c.creator_id) (eq this.combat.owner_id
           this.data.char.id)))}}
           <div class="d-flex flex-column npc-actions">
-            <button aria-label="Remove NPC" class="hint--left btn btn-secondary btn-sm text-center" {{action 'removeNpc'
-              c}}>
+            <button aria-label="Remove NPC" class="hint--left btn btn-secondary btn-sm text-center" {{on 'click' (fn this.removeNpc
+              c)}}>
               <i class="fa fa-sm  fa-minus" />
             </button>
-            <button aria-label="Edit NPC" class="hint--left btn btn-secondary btn-sm text-center" {{action 'editNpc' c
+            <button aria-label="Edit NPC" class="hint--left btn btn-secondary btn-sm text-center" {{on 'click' (fn this.editNpc c)
               }}>
               <i class="fa fa-sm fa-edit" />
             </button>
@@ -60,39 +60,39 @@
     </div>
     <div class="combat-quick-box">
       <div class="actions">
-        <button class="btn btn-secondary btn-sm" {{action (mut this.selectAddRoll) true}}>
+        <button class="btn btn-secondary btn-sm" {{on 'click' (fn this.selectAddRoll true)}}>
           Roll
         </button>
-        <button class="btn btn-secondary btn-sm" {{action (mut this.selectAdjustHealth) true}}>
+        <button class="btn btn-secondary btn-sm" {{on 'click' (fn this.selectAdjustHealth true)}}>
           Health
         </button>
-        <button class="btn btn-secondary btn-sm" {{action (mut this.selectAdjustResource) true}}>
+        <button class="btn btn-secondary btn-sm" {{on 'click' (fn this.selectAdjustResource true)}}>
           Resource
         </button>
       </div>
       <div class="turn-tracker">
-        <button class="btn btn-secondary btn-sm" {{action 'prevChar' }}>
+        <button class="btn btn-secondary btn-sm" {{on 'click' this.prevChar }}>
           {{'<<'}} </button>
             <div class="curr-combatant">{{#if this.combat.curr}} Current: {{this.combat.curr}}{{/if}}</div>
-            <button class="btn btn-secondary btn-sm" {{action 'nextChar' }}>
+            <button class="btn btn-secondary btn-sm" {{on 'click' this.nextChar }}>
               {{'>>'}}
             </button>
       </div>
       <div class="d-flex align-items-center">
         {{#if this.hasJoined}}
-        <button type="button" {{action 'rollInit' }} class="btn btn-secondary btn-sm">
+        <button type="button" {{on 'click' this.rollInit }} class="btn btn-secondary btn-sm">
           {{#if this.hasRolledInit}}Modify Init{{else}}Roll Init{{/if}}
         </button>
-        <input type="text" class="init-mod" value={{this.initModifier}} oninput={{action "updateInitModifier" }} />
-        <button type="button" class="btn btn-secondary btn-sm" {{action 'leaveCombat' }}>
+        <input type="text" class="init-mod" value={{this.initModifier}} oninput={{on 'click' this.updateInitModifier }} />
+        <button type="button" class="btn btn-secondary btn-sm" {{on 'click' this.leaveCombat }}>
           Leave
         </button>
         {{else}}
-        <button class=" btn btn-secondary btn-sm" {{action 'joinCombat' }}>
+        <button class=" btn btn-secondary btn-sm" {{on 'click' this.joinCombat }}>
           Join
         </button>
         {{/if}}
-        <button type="button" {{action 'setIsFlyoutActive' }} class="btn btn-secondary btn-sm">
+        <button type="button" {{on 'click' this.setIsFlyoutActive }} class="btn btn-secondary btn-sm">
           Overlay
         </button>
       </div>

@@ -2,18 +2,18 @@
 
 <div class="live-scene-controls">
 
-  <a href="#" {{action "scrollDown" }}><i class="fas fa-angle-double-down"></i> Jump to End</a>
+  <a href="#" {{on 'click' this.scrollDown }}><i class="fas fa-angle-double-down"></i> Jump to End</a>
   {{#if this.scrollPaused}}
-  <a href="#" {{action "unpauseScroll" }}><i class="fas fa-play">
+  <a href="#" {{on 'click' this.unpauseScroll }}><i class="fas fa-play">
     </i> Resume Scrolling</a>
   {{else}}
-  <a href="#" {{action "pauseScroll" }}><i class="fas fa-pause"></i> Pause Scrolling</a>
+  <a href="#" {{on 'click' this.pauseScroll }}><i class="fas fa-pause"></i> Pause Scrolling</a>
   {{/if}}
 
   {{#if this.scene.is_watching}}
-  <a href="#" {{action 'watchScene' false}}><i class="fas fa-eye-slash"></i> Unwatch Scene</a>
+  <a href="#" {{on 'click' (fn this.watchScene false)}}><i class="fas fa-eye-slash"></i> Unwatch Scene</a>
   {{else}}
-  <a href="#" {{action 'watchScene' true}}><i class="fas fa-eye"></i> Watch Scene</a>
+  <a href="#" {{on 'click' (fn this.watchScene true)}}><i class="fas fa-eye"></i> Watch Scene</a>
   {{/if}}
 
 </div>
@@ -46,9 +46,9 @@
     {{#if (not this.scene.reload_required)}}
     {{#if (and this.isApproved pose.can_edit)}}
     {{#if (not pose.editActive)}}
-    <a href="#" {{action 'editScenePose' pose}}><i class="fas fa-edit" aria-label="Edit Pose"></i></a>
+    <a href="#" {{on 'click' (fn this.editScenePose pose)}}><i class="fas fa-edit" aria-label="Edit Pose"></i></a>
     {{#if pose.can_delete}}
-    <a href="#" {{action (mut this.confirmDeleteScenePose) pose}}><i class="fas fa-trash"
+    <a href="#" {{on 'click' (fn this.confirmDeleteScenePose pose)}}><i class="fas fa-trash"
         aria-label="Delete Pose"></i></a>
     {{/if}}
     {{/if}}
@@ -66,7 +66,7 @@
     <img alt="System Profile Icon" class="small-profile-icon <IconClass />" src="/game/uploads/theme_images/noicon.png">
     Combined Poses
     {{else}}
-    <a href="#" {{action 'showCharCard' pose.char.name}}>
+    <a href="#" {{on 'click' (fn this.showCharCard pose.char.name)}}>
       {{#if pose.char.icon}}
       <img alt="{{pose.char.name}}'s icon" class="small-profile-icon <IconClass />"
         src="/game/uploads/{{pose.char.icon}}">
@@ -88,9 +88,9 @@
   <MarkdownEditor @text={{pose.raw_pose}} />
 
   <div class="action-buttons">
-    <button class="btn btn-secondary" {{action 'cancelScenePoseEdit' pose}}>Cancel</button>
-    <button class="btn btn-warning" {{action 'saveScenePose' pose false}}>Typo</button>
-    <button class="btn btn-primary" {{action 'saveScenePose' pose true}}>Save</button>
+    <button class="btn btn-secondary" {{on 'click' (fn this.cancelScenePoseEdit pose)}}>Cancel</button>
+    <button class="btn btn-warning" {{on 'click' (fn this.saveScenePose pose false)}}>Typo</button>
+    <button class="btn btn-primary" {{on 'click' (fn this.saveScenePose pose true)}}>Save</button>
   </div>
 
   {{else}}
@@ -151,8 +151,8 @@
       {{#if (and (not this.scene.completed) (not this.scene.reload_required))}}
 
       <div class="pose-buttons">
-        <button {{action 'addPose' this.poseType.id}} class="btn btn-primary">{{this.poseType.title}}</button>
-        <button {{action 'addPose' 'ooc' }} class="btn btn-secondary">OOC</button>
+        <button {{on 'click' (fn this.addPose this.poseType.id)}} class="btn btn-primary">{{this.poseType.title}}</button>
+        <button {{on 'click' (fn this.addPose 'ooc') }} class="btn btn-secondary">OOC</button>
         {{#if this.txtExtraInstalled}}
         <LiveSceneTxt @scenePose={{this.scene.draftPose}} @scene={{this.scene}} />
         {{/if}}
@@ -162,7 +162,7 @@
 
       <div class="scene-pose-select">
         <PowerSelect @selected={{this.poseType}} @options={{this.poseTypes}} @searchField="title"
-          @onChange={{action "poseTypeChanged" }} as |poseType|>
+          @onChange={{on 'click' this.poseTypeChanged }} as |poseType|>
           {{poseType.title}}
         </PowerSelect>
       </div>
@@ -178,9 +178,9 @@
 
         <DropdownMenu @id="playMenu" @title="Play" @dropup={{true}} class="scene-menu">
           {{#if this.scene.can_edit}}
-          <li><a href="#" {{action (mut this.selectLocation) true}} class="dropdown-item">Change Location</a></li>
-          <li><a href="#" {{action (mut this.showInvitation) true}} class="dropdown-item">Invite Character</a></li>
-          <li><a href="#" {{action (mut this.managePoseOrder) true}} class="dropdown-item">Manage Pose Order</a></li>
+          <li><a href="#" {{on 'click' (fn this.selectLocation true)}} class="dropdown-item">Change Location</a></li>
+          <li><a href="#" {{on 'click' (fn this.showInvitation true)}} class="dropdown-item">Invite Character</a></li>
+          <li><a href="#" {{on 'click' (fn this.managePoseOrder true)}} class="dropdown-item">Manage Pose Order</a></li>
           {{/if}}
 
           <LiveScenePlaces @scene={{this.scene}} />
@@ -209,16 +209,16 @@
             <LinkTo @route="scene-edit" @model={{this.scene.id}} class="dropdown-item">Edit Scene</LinkTo>
           </li>
           {{#if (not this.scene.completed)}}
-          <li><a href="#" {{action 'changeSceneStatus' 'stop' }} class="dropdown-item">Stop Scene</a></li>
+          <li><a href="#" {{on 'click' (fn this.changeSceneStatus 'stop') }} class="dropdown-item">Stop Scene</a></li>
           {{else}}
-          <li><a href="#" {{action 'changeSceneStatus' 'restart' }} class="dropdown-item">Restart Scene</a></li>
-          <li><a href="#" {{action 'changeSceneStatus' 'share' }} class="dropdown-item">Share Scene</a></li>
-          <li><a href="#" {{action 'collapseScene' }} class="dropdown-item">Collapse Scene Poses</a></li>
+          <li><a href="#" {{on 'click' (fn this.changeSceneStatus 'restart') }} class="dropdown-item">Restart Scene</a></li>
+          <li><a href="#" {{on 'click' (fn this.changeSceneStatus 'share') }} class="dropdown-item">Share Scene</a></li>
+          <li><a href="#" {{on 'click' this.collapseScene }} class="dropdown-item">Collapse Scene Poses</a></li>
           {{#if this.scene.can_delete}}
           <li>
             <hr role="separator" class="dropdown-divider">
           </li>
-          <li><a href="#" {{action (mut this.confirmDeleteScene) true}} class="dropdown-item">Delete Scene</a></li>
+          <li><a href="#" {{on 'click' (fn this.confirmDeleteScene true)}} class="dropdown-item">Delete Scene</a></li>
           {{/if}}
           {{/if}}
         </DropdownMenu>
@@ -230,7 +230,7 @@
           <li>
             <LinkTo @route="scene-download" @model={{this.scene.id}} class="dropdown-item">Download Scene</LinkTo>
           </li>
-          <li><a href="#" {{action (mut this.confirmReportScene) true}} class="dropdown-item">Report Scene</a></li>
+          <li><a href="#" {{on 'click' (fn this.confirmReportScene true)}} class="dropdown-item">Report Scene</a></li>
           {{/if}}
         </DropdownMenu>
 
@@ -239,7 +239,7 @@
       {{#if (and this.scene.poseable_chars (gt this.scene.poseable_chars.length 1))}}
       <div class="scene-char-select">
         <PowerSelect @selected={{this.scene.poseChar}} @options={{this.scene.poseable_chars}} @searchField="name"
-          @onChange={{action "poseCharChanged" }} as |poseChar|>
+          @onChange={{on 'click' this.poseCharChanged }} as |poseChar|>
           <CharIconTiny @char={{poseChar}} />
         </PowerSelect>
       </div>
@@ -256,14 +256,14 @@
 <FlashMessages />
 
 <BsModalSimple @title="Confirm Delete" @closeTitle="Cancel" @submitTitle="Confirm" @size={{null}} @fade={{true}}
-  @open={{this.confirmDeleteScenePose}} @onSubmit={{action "deleteScenePose" }} @onHide={{action (mut
-  this.confirmDeleteScenePose) false}}>
+  @open={{this.confirmDeleteScenePose}} @onSubmit={{on 'click' this.deleteScenePose }} @onHide={{on 'click' (fn
+  this.confirmDeleteScenePose false)}}>
   You're about to delete this scene pose. This cannot be undone. Are you sure?
 </BsModalSimple>
 
 <BsModalSimple @title="Confirm Report" @closeTitle="Cancel" @submitTitle="Confirm" @size={{null}} @fade={{true}}
-  @open={{this.confirmReportScene}} @onSubmit={{action "reportScene" }} @onHide={{action (mut this.confirmReportScene)
-  false}}>
+  @open={{this.confirmReportScene}} @onSubmit={{on 'click' this.reportScene }} @onHide={{on 'click' (fn this.confirmReportScene
+  false)}}>
   <p>You can bring this cene to the game admin's attention - along with an automatic, verified log of the scene
     (including OOC chat). </p>
 
@@ -274,36 +274,36 @@
 </BsModalSimple>
 
 <BsModalSimple @title="Confirm Delete" @closeTitle="Cancel" @submitTitle="Confirm" @size={{null}} @fade={{true}}
-  @open={{this.confirmDeleteScene}} @onSubmit={{action "deleteScene" }} @onHide={{action (mut this.confirmDeleteScene)
-  false}}>
+  @open={{this.confirmDeleteScene}} @onSubmit={{on 'click' this.deleteScene }} @onHide={{on 'click' (fn this.confirmDeleteScene
+  false)}}>
   You're about to mark this scene for deletion. If there are poses, other participants will have a chance to download,
   share, or restart the scene before it is permanently deleted. Are you sure?
 </BsModalSimple>
 
 <BsModalSimple @title="Change the Scene Location" @closeTitle="Cancel" @submitTitle="Select" @size={{null}}
-  @fade={{true}} @open={{this.selectLocation}} @onSubmit={{action "changeLocation" }} @onHide={{action (mut
-  this.selectLocation) false}}>
+  @fade={{true}} @open={{this.selectLocation}} @onSubmit={{on 'click' this.changeLocation }} @onHide={{on 'click' (fn
+  this.selectLocation false)}}>
   <p>Select a location from the list or type one into the bottom box.</p>
   <p>
-    <PowerSelect @selected={{this.newLocation}} @options={{this.locations}} @onChange={{action "locationSelected" }} as
+    <PowerSelect @selected={{this.newLocation}} @options={{this.locations}} @onChange={{on 'click' this.locationSelected }} as
       |location|>
       {{location}}
     </PowerSelect>
-    <b>Custom Location:</b> <Input @type="text" size={{25}} id="newLocation" @enter={{action "changeLocation" }}
+    <b>Custom Location:</b> <Input @type="text" size={{25}} id="newLocation" @enter={{on 'click' this.changeLocation }}
       @value={{this.newLocation}} />
   </p>
 </BsModalSimple>
 
 <BsModalSimple @title="Invite a Character" @closeTitle="Cancel" @submitTitle="Invite" @size={{null}} @fade={{true}}
-  @open={{this.showInvitation}} @onSubmit={{action "inviteChar" }} @onHide={{action (mut this.showInvitation) null}}>
+  @open={{this.showInvitation}} @onSubmit={{on 'click' this.inviteChar }} @onHide={{on 'click' (fn this.showInvitation null)}}>
   <PowerSelect @selected={{this.selectedInvitee}} @options={{this.characters}} @searchField="name"
-    @onChange={{action "changeInvitee" }} as |char|>
+    @onChange={{on 'click' this.changeInvitee }} as |char|>
     {{char.name}}
   </PowerSelect>
 </BsModalSimple>
 
 <BsModalSimple @title="Manage Pose Order" @closeTitle="Cancel" @size={{null}} @fade={{true}}
-  @open={{this.managePoseOrder}} @onHide={{action (mut this.managePoseOrder) false}}>
+  @open={{this.managePoseOrder}} @onHide={{on 'click' (fn this.managePoseOrder false)}}>
 
   <table>
     {{#each this.scene.pose_order as |po|}}
@@ -312,7 +312,7 @@
         {{po.name}}
       </td>
       <td>
-        <a href="#" {{action 'dropPoseOrder' po.name}}>
+        <a href="#" {{on 'click' (fn this.dropPoseOrder po.name)s}}>
           <TooltipIcon @position="left" @message="Skip Turn" @icon="fa fa-times-circle" />
         </a>
       </td>
@@ -323,18 +323,18 @@
   <br>
 
   {{#if (eq this.scene.pose_order_type '3-per')}}
-  Switch to regular pose order: <a href="#" {{action 'switchPoseOrderType' 'normal' }}>
+  Switch to regular pose order: <a href="#" {{on 'click' (fn this.switchPoseOrderType 'normal') }}>
     <TooltipIcon @position="left" @message="Regular Order" @icon="fa fa-user" />
   </a>
   {{else}}
-  Switch to 3-per pose order: <a href="#" {{action 'switchPoseOrderType' '3-per' }}>
+  Switch to 3-per pose order: <a href="#" {{on 'click' (fn this.switchPoseOrderType '3-per') }}>
     <TooltipIcon @position="left" @message="3-Per Order" @icon="fa fa-users" />
   </a>
   {{/if}}
 </BsModalSimple>
 
 <BsModalSimple @title="Character Card" @closeTitle="Close" @size={{null}} @fade={{true}} @open={{this.characterCard}}
-  @onHide={{action (mut this.characterCard) false}}>
+  @onHide={{on 'click' (fn this.characterCard false)}}>
 
   {{#if this.scene.use_custom_char_cards}}
   <CharCardCustom @char={{this.characterCardInfo}} @custom={{this.custom}} />

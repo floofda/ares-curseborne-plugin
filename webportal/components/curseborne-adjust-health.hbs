@@ -1,6 +1,6 @@
 <BsModalSimple @title="Adjust Health" @closeTitle="Cancel" @submitTitle="Adjust Health" @size={{null}} @fade={{true}}
-  @open={{this.selectAdjustHealth}} @onSubmit={{action "adjustHealth" }} @onHide={{action (mut this.selectAdjustHealth)
-  false}}>
+  @open={{this.selectAdjustHealth}} @onSubmit={{on 'click' this.adjustHealth }} @onHide={{on 'click' (fn this.selectAdjustHealth
+  false)}}>
   {{#if this.canSelect}}
   <div class="d-flex mb-4 align-items-center gap-2">
     <div>
@@ -9,7 +9,7 @@
     <div class="w-100 px-2">
       <b>Character</b>
       <PowerSelect @options={{this.selectableChars}} @placeholder="Select Character" @selected={{this.healthChar}}
-        @onChange={{action "selectChar" }} as |c|>
+        @onChange={{on 'click' this.selectChar }} as |c|>
         {{c}}
       </PowerSelect>
     </div>

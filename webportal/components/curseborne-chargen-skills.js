@@ -1,7 +1,8 @@
-import { computed } from '@ember/object';
+import { computed, action } from '@ember/object';
 import { A } from '@ember/array';
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
+import { get } from '@ember/helper';
 
 export default Component.extend({
   tagName: '',
@@ -76,15 +77,18 @@ export default Component.extend({
     );
   },
 
-  actions: {
-    skillChanged() {},
-    specSkillChanged(index, skill) {
-      this.set(`cg_sheet.specialties.${index}.skill`, skill.skill);
-      this.set(`specialties.${index}.examples`, `Examples: ${skill.specs}`);
-    },
-    addSpecialty(index, event) {
-      const spec = this.get('cg_sheet.specialties').objectAt(index);
-      spec.specialty = event.srcElement.value;
-    },
+  @action
+  skillChanged() {},
+
+  @action
+  specSkillChanged(index, skill) {
+    this.set(`cg_sheet.specialties.${index}.skill`, skill.skill);
+    this.set(`specialties.${index}.examples`, `Examples: ${skill.specs}`);
+  },
+
+  @action
+  addSpecialty(index, event) {
+    const spec = this.get('cg_sheet.specialties').objectAt(index);
+    spec.specialty = event.srcElement.value;
   },
 });

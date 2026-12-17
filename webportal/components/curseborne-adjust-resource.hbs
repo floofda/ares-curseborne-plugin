@@ -1,6 +1,6 @@
 <BsModalSimple @title="Adjust Resource" @closeTitle="Cancel" @submitTitle="Adjust Resource" @size={{null}}
-  @fade={{true}} @open={{this.selectAdjustResource}} @onSubmit={{action "adjustResource" }} @onHide={{action (mut
-  this.selectAdjustResource) false}}>
+  @fade={{true}} @open={{this.selectAdjustResource}} @onSubmit={{on 'click' this.adjustResource }} @onHide={{on 'click' (fn
+  this.selectAdjustResource false)}}>
 
   {{#if this.canSelect}}
   <div class="d-flex mb-4 align-items-center gap-2">
@@ -10,7 +10,7 @@
     <div class="w-100 px-2">
       <b>Character</b>
       <PowerSelect @options={{this.selectableChars}} @placeholder="Select Character" @selected={{this.resChar}}
-        @onChange={{action "selectChar" }} as |c|>
+        @onChange={{on 'click' this.selectChar }} as |c|>
         {{c}}
       </PowerSelect>
     </div>
@@ -20,7 +20,7 @@
     <div class="col">
       <b>Resource</b>
       <PowerSelect @options={{this.options}} placeholder="Select a Resource" @selected={{this.type}}
-        @onChange={{action "selectResourceType" }} as |r|>
+        @onChange={{on 'click' this.selectResourceType }} as |r|>
         {{r}}
       </PowerSelect>
     </div>

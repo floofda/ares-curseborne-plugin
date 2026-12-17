@@ -1,5 +1,5 @@
 import { A } from '@ember/array';
-import { computed } from '@ember/object';
+import { computed, action } from '@ember/object';
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
 
@@ -37,13 +37,12 @@ export default Component.extend({
   },
   
   validateChar() {},
-  actions: {
-    setSpell(index, spell) {
-      const selected = this.cg_lists.spells.find(
-        (a) => a.name === spell,
-      );
-      this.set(`spells.${index}.selected`, selected);
-      this.set(`cg_sheet.spells.${index}`, selected);
-    },
+  @action
+  setSpell(index, spell) {
+    const selected = this.cg_lists.spells.find(
+      (a) => a.name === spell,
+    );
+    this.set(`spells.${index}.selected`, selected);
+    this.set(`cg_sheet.spells.${index}`, selected);
   },
 });
